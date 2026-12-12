@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Caffè 54 — Demonstração do cardápio</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Proposta de cardápio digital para o Caffè 54, desenvolvida por Cleyton Rodrigues Pedroza. Demonstração independente.">
+  <link rel="preload" href="imagens/breakfast_colazione-del-mattino.webp" as="image">
+  <link rel="icon" href="favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lora:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+
+  <style>
+    /* Crítico: o véu da abertura precisa estar sólido já na primeira pintura,
+       antes do styles.css chegar. Sem isto, em conexão lenta (ou cold start
+       do host) a tela pisca o site antes do véu e a animação "não acontece". */
+    html.abertura-ativa, html.abertura-ativa body { overflow: hidden; height: auto; }
+    #abertura {
+      position: fixed; inset: 0; z-index: 500;
+      display: grid; place-items: center;
+      background: #2C3E2D;
+    }
+    html.sem-abertura #abertura { display: none; }
+    html.via-portfolio #abertura .abertura-palco { display:none }
+    html.via-portfolio #abertura::before { content:"Caffè 54"; color:#f9f7f2; font: bold clamp(38px,6vw,76px)/1.2 Georgia,serif; }
+  </style>
+
+  <script>
+    // Roda antes da primeira pintura: decide se a cortina aparece (uma vez
+    // por sessão; nunca com "reduzir movimento"). O destravamento do scroll
+    // e a remoção do véu têm prazo próprio, caso o app.js não carregue.
+    (function () {
+      var raiz = document.documentElement;
+      var pular = false;
+      try { pular = sessionStorage.getItem("caffe54:abertura") === "1"; } catch (e) {}
+      if (new URLSearchParams(location.search).get("via") === "portfolio") {
+        raiz.classList.add("via-portfolio");
+        pular = false;
+      }
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) pular = true;
+      raiz.classList.add(pular ? "sem-abertura" : "abertura-ativa");
+      if (!pular) {
+        setTimeout(function () {
+          raiz.classList.remove("abertura-ativa");
+          var ab = document.getElementById("abertura");
+          if (ab && !ab.classList.contains("saindo")) ab.remove();
+        }, 4600);
+      }
+    })();
+  </script>
+</head>
+<body>
+
+<!-- ============ ABERTURA ============ -->
+<div class="abertura" id="abertura" role="presentation">
+  <div class="abertura-palco">
+    <svg class="abertura-anel" viewBox="0 0 120 120" aria-hidden="true">
+      <circle cx="60" cy="60" r="54" pathLength="1"/>
+    </svg>
+    <span class="abertura-nome" aria-hidden="true">Caffè 54</span>
+  </div>
+</div>
+
+<a href="#cardapio" class="pular-para">Ir direto para o cardápio</a>
+
+<!-- ============ HEADER ============ -->
+<header class="cabecalho">
+  <div class="area cabecalho-conteudo">
+    <a href="#topo" class="marca">
+      <span class="marca-nome" data-nome-cafe>Caffè 54</span>
+    </a>
+    <a class="demo" href="#cardapio">Demonstração <span aria-hidden="true">↓</span></a>
+  </div>
+</header>
+
+<main id="topo">
+
+  <!-- ============ HERO / CARROSSEL ============ -->
+  <section class="hero" id="hero">
+    <div class="hero-fotos" id="hero-fotos">
+      <!-- fallback: sai assim que o carrossel monta -->
+      <div class="hero-slide ativo">
+        <img src="imagens/breakfast_colazione-del-mattino.webp" alt="Colazione del Mattino"
+             fetchpriority="high">
+      </div>
+    </div>
+    <div class="hero-veu"></div>
+
+    <div class="area hero-conteudo">
+      <div class="hero-texto">
+        <h1 class="hero-titulo" data-nome-cafe data-entrada style="--atraso: 120ms">Caffè 54</h1>
+
+        <button type="button" class="hero-prato" id="hero-prato" data-entrada style="--atraso: 300ms" hidden>
+          <span class="hero-prato-topo" id="hero-prato-categoria"></span>
+          <span class="hero-prato-nome" id="hero-prato-nome"></span>
+          <span class="hero-prato-preco" id="hero-prato-preco"></span>
+          <span class="hero-prato-ver">Ver detalhes
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+          </span>
+        </button>
+
+        <div class="hero-controles" id="hero-controles" data-entrada style="--atraso: 480ms" hidden>
+          <button type="button" class="hero-seta" id="hero-anterior" aria-label="Foto anterior">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+          </button>
+          <div class="hero-pontos" id="hero-pontos" role="tablist" aria-label="Escolher foto"></div>
+          <button type="button" class="hero-seta" id="hero-proximo" aria-label="Próxima foto">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="hero-vitrine" id="hero-vitrine" data-entrada style="--atraso: 320ms" hidden></div>
+    </div>
+  </section>
+
+  <!-- ============ INTRO DO CARDÁPIO ============ -->
+  <div class="area secao-intro" data-entrada style="--atraso: 560ms">
+    <p class="secao-rotulo">O cardápio</p>
+    <p class="secao-linha" data-intro-cardapio hidden></p>
+  </div>
+
+  <!-- ============ FILTROS ============ -->
+  <nav class="barra-filtros" id="cardapio" aria-label="Filtrar por categoria">
+    <div class="area filtros" id="filtros" role="tablist"></div>
+  </nav>
+
+  <!-- ============ GRID DO MENU ============ -->
+  <section class="secao-menu">
+    <div class="area">
+      <p class="aviso" id="aviso" role="status" hidden></p>
+      <div id="grade"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer>Proposta de Cleyton Rodrigues Pedroza para o Caffè 54. Demonstração independente, com preços ilustrativos e sem pedidos.</footer>
+
+<!-- ============ FOTO AMPLIADA ============ -->
+<dialog class="lupa" id="lupa" aria-labelledby="lupa-nome">
+  <!-- clone que voa da foto clicada até a foto grande. Fica DENTRO do <dialog>
+       para herdar a top layer; é position:fixed, então o overflow da .lupa
+       não o recorta. -->
+  <img class="lupa-voo" id="lupa-voo" alt="" aria-hidden="true" hidden>
+  <button type="button" class="lupa-fechar" id="lupa-fechar" aria-label="Fechar">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+  <div class="lupa-conteudo">
+    <figure class="lupa-figura"><img id="lupa-imagem" alt=""></figure>
+    <div class="lupa-texto">
+      <p class="lupa-categoria" id="lupa-categoria"></p>
+      <h2 class="lupa-nome" id="lupa-nome"></h2>
+      <p class="lupa-descricao" id="lupa-descricao"></p>
+      <p class="lupa-preco" id="lupa-preco"></p>
+    </div>
+  </div>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>

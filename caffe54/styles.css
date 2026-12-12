@@ -1,0 +1,1311 @@
+/* ===================================================================
+   Caffè 54
+   Paleta e tipografia conforme especificação.
+   =================================================================== */
+
+:root {
+  /* Paleta */
+  --verde-escuro: #2C3E2D;
+  --sage: #8B9D83;
+  --ouro: #D4A574;
+  --ouro-forte: #A8763F;
+  --creme: #F9F7F2;
+  --texto: #1A1A1A;
+  --borda: #E8EBE3;
+  --branco: #FFFFFF;
+
+  /* Tipografia */
+  --display: "Playfair Display", Georgia, "Times New Roman", serif;
+  --corpo: "Lora", Georgia, "Times New Roman", serif;
+  --ui: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+
+  /* Medidas */
+  --altura-cabecalho: 80px;
+  --sombra-cartao: 0 2px 8px rgba(0, 0, 0, 0.08);
+  --sombra-alta: 0 12px 28px rgba(0, 0, 0, 0.14);
+  --transicao: 240ms cubic-bezier(0.22, 0.61, 0.36, 1);
+
+  /* Ritmo vertical: uma escala só, para as seções respirarem igual */
+  --espaco-secao: 96px;
+}
+
+@media (max-width: 1024px) { :root { --espaco-secao: 72px; } }
+@media (max-width: 600px)  { :root { --espaco-secao: 52px; } }
+
+*, *::before, *::after { box-sizing: border-box; }
+
+/* [hidden] precisa vencer os display: flex/grid dos componentes */
+[hidden] { display: none !important; }
+
+/* Rolagem suave só no desktop. No celular ela briga com o gesto do dedo
+   (momentum, "puxar para atualizar") e deixa o scroll travado/arrastado. */
+@media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+/* Barra de rolagem escondida (continua rolando com roda/toque/teclado) */
+html, .filtros {
+  scrollbar-width: none;         /* Firefox */
+  -ms-overflow-style: none;      /* Edge antigo */
+}
+html::-webkit-scrollbar,
+.filtros::-webkit-scrollbar { width: 0; height: 0; display: none; }
+
+body {
+  margin: 0;
+  background: var(--creme);
+  color: var(--texto);
+  font-family: var(--corpo);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  /* rede de segurança: nada empurra a página para o lado */
+  overflow-x: clip;
+}
+
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+h1, h2, h3 { margin: 0; }
+
+.sr {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.pular-para {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 300;
+  background: var(--verde-escuro);
+  color: var(--creme);
+  font-family: var(--ui);
+  font-weight: 600;
+  padding: 12px 20px;
+}
+
+.pular-para:focus { left: 0; }
+
+/* Grid interno: 40px desktop, 24px tablet, 16px mobile */
+.area {
+  width: 100%;
+  max-width: 1400px;
+  margin-inline: auto;
+  padding-inline: 40px;
+}
+
+/* ===================================================================
+   HEADER
+   =================================================================== */
+
+.cabecalho {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  height: var(--altura-cabecalho);
+  display: flex;
+  align-items: center;
+  background: var(--creme);
+  border-bottom: 1px solid var(--borda);
+}
+
+.cabecalho-conteudo {
+  display: flex;
+  align-items: center;
+}
+
+.marca {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  max-height: 60px;
+  min-width: 0;
+  text-decoration: none;
+  line-height: 1.15;
+}
+
+.marca-nome {
+  font-family: var(--display);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--verde-escuro);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ===================================================================
+   HERO
+   =================================================================== */
+
+.hero {
+  position: relative;
+  height: 400px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: var(--verde-escuro);
+  isolation: isolate;
+}
+
+.hero-imagem {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 52%;
+}
+
+.hero-veu {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(100deg, rgba(16, 21, 15, 0.9) 0%, rgba(16, 21, 15, 0.74) 34%,
+                            rgba(16, 21, 15, 0.55) 62%, rgba(16, 21, 15, 0.48) 100%),
+    linear-gradient(180deg, rgba(16, 21, 15, 0.3) 0%, rgba(16, 21, 15, 0.1) 40%, rgba(20, 28, 20, 0.5) 100%);
+}
+
+.hero-conteudo { text-align: left; }
+
+.hero-conteudo > * { max-width: 100%; }
+
+.hero-titulo {
+  font-family: var(--display);
+  font-size: 52px;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: 0.01em;
+  color: var(--creme);
+  text-shadow: 0 2px 22px rgba(0, 0, 0, 0.5);
+}
+
+/* ===================================================================
+   FILTROS
+   =================================================================== */
+
+.barra-filtros {
+  position: sticky;
+  top: var(--altura-cabecalho);
+  z-index: 90;
+  background: var(--creme);
+  border-bottom: 1px solid var(--borda);
+}
+
+/* âncoras não param embaixo do header fixo ao clicar num link interno */
+#cardapio, #visite, #topo { scroll-margin-top: var(--altura-cabecalho); }
+
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-block: 24px;
+}
+
+.filtro {
+  font-family: var(--ui);
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--texto);
+  background: transparent;
+  border: 1px solid var(--sage);
+  border-radius: 999px;
+  padding: 9px 20px;
+  cursor: pointer;
+  transition: background var(--transicao), color var(--transicao),
+              border-color var(--transicao), transform 130ms var(--mola);
+}
+
+.filtro:hover {
+  border-color: var(--ouro);
+  color: var(--ouro-forte);
+}
+
+.filtro:active { transform: scale(0.93); }
+
+.filtro[aria-selected="true"] {
+  background: var(--ouro-forte);
+  border-color: var(--ouro-forte);
+  color: var(--creme);
+  font-weight: 600;
+}
+
+/* ===================================================================
+   GRID DO MENU
+   =================================================================== */
+
+.secao-menu { padding-block: 30px 72px; }
+
+.aviso {
+  padding: 60px 0;
+  text-align: center;
+  font-family: var(--ui);
+  font-size: 14px;
+  color: var(--sage);
+}
+
+.aviso[hidden] { display: none; }
+
+.grade {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+}
+
+/* ---------- cartão ---------- */
+
+.cartao {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--branco);
+  border: 1px solid var(--borda);
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: var(--sombra-cartao);
+  transition: transform var(--transicao), box-shadow var(--transicao);
+}
+
+.cartao:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--sombra-alta);
+}
+
+.cartao-figura {
+  position: relative;
+  margin: 0;
+  height: 240px;
+  background: var(--borda);
+}
+
+.cartao-figura img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cartao-vazio {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  font-family: var(--display);
+  font-size: 56px;
+  font-weight: 400;
+  color: var(--sage);
+}
+
+.selo {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: var(--ouro-forte);
+  color: var(--creme);
+  font-family: var(--ui);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 6px 12px;
+  border-radius: 4px;
+}
+
+.cartao-corpo {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 16px;
+}
+
+.cartao-categoria {
+  font-family: var(--ui);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--sage);
+}
+
+.cartao-nome {
+  margin: 8px 0 0;
+  font-family: var(--display);
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--verde-escuro);
+}
+
+.cartao-descricao {
+  margin: 10px 0 0;
+  flex: 1;
+  font-family: var(--corpo);
+  font-size: 15px;
+  line-height: 1.6;
+  color: #4A4A4A;
+}
+
+.cartao-preco {
+  margin: 18px 0 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--borda);
+  font-family: var(--ui);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--ouro-forte);
+}
+
+.cartao-preco.consulta {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--sage);
+}
+
+/* ===================================================================
+   RÓTULOS DE SEÇÃO
+   O mesmo selo tipográfico (Inter, versalete, sage) amarra as seções.
+   =================================================================== */
+
+.secao-rotulo {
+  margin: 0;
+  font-family: var(--ui);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--sage);
+}
+
+.secao-intro {
+  padding-top: clamp(24px, 3vw, 36px);
+  padding-bottom: 0;
+}
+
+.secao-linha {
+  max-width: 46ch;
+  margin: 12px 0 0;
+  font-family: var(--display);
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--verde-escuro);
+}
+
+/* "Sobre o estabelecimento" — logo depois da capa */
+.sobre-casa {
+  padding-top: var(--espaco-secao);
+  padding-bottom: calc(var(--espaco-secao) * 0.5);
+}
+
+.sobre-casa-texto {
+  max-width: 62ch;
+  margin: 14px 0 0;
+  font-size: 18px;
+  line-height: 1.75;
+  color: #3D3D3D;
+  white-space: pre-line;
+}
+
+/* quando o "Sobre" aparece, o que vem logo abaixo não precisa do respiro cheio */
+.sobre-casa:not([hidden]) + .secao-intro { padding-top: calc(var(--espaco-secao) * 0.5); }
+
+/* a faixa de localização é fina: a intro do cardápio abaixo dela mantém respiro médio */
+.visite + .secao-intro { padding-top: calc(var(--espaco-secao) * 0.62); }
+
+@media (max-width: 600px) {
+  .sobre-casa-texto { font-size: 16px; }
+}
+
+/* ===================================================================
+   FOCO
+   =================================================================== */
+
+:focus-visible {
+  outline: 2px solid var(--ouro-forte);
+  outline-offset: 2px;
+}
+
+/* ===================================================================
+   TABLET  (600 – 1024px) : 3 colunas, padding 24px
+   =================================================================== */
+
+@media (max-width: 1024px) {
+  .area { padding-inline: 24px; }
+
+  .grade { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+
+  .hero { height: 346px; }
+  .hero-titulo { font-size: 42px; }
+
+  .cartao-figura { height: 200px; }
+  .cartao-nome { font-size: 21px; }
+
+}
+
+/* ===================================================================
+   MOBILE  (< 600px) : 1 coluna, padding 16px
+   =================================================================== */
+
+@media (max-width: 600px) {
+  :root { --altura-cabecalho: 68px; }
+
+  .area { padding-inline: 16px; }
+
+  .marca-nome { font-size: 22px; }
+
+  .hero { height: 240px; }
+  .hero-veu {
+    background: linear-gradient(180deg, rgba(16, 21, 15, 0.42) 0%, rgba(16, 21, 15, 0.55) 55%, rgba(20, 28, 20, 0.72) 100%);
+  }
+  .hero-conteudo { text-align: center; }
+  .hero-conteudo > * { max-width: none; }
+  .hero-titulo { font-size: 34px; }
+
+  /* filtros com rolagem horizontal. touch-action: pan-x deixa claro para o
+     navegador que só o gesto horizontal é dessa tira — o vertical passa
+     direto para a página (sem aquele atraso/travada ao subir e descer). */
+  .filtros {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    touch-action: pan-x;
+    overscroll-behavior-x: contain;
+    padding-block: 16px;
+  }
+  .filtros::-webkit-scrollbar { display: none; }
+
+  .secao-menu { padding-block: 28px 48px; }
+  .grade { grid-template-columns: 1fr; gap: 16px; }
+  .cartao-figura { height: 240px; }
+
+
+
+}
+
+/* ===================================================================
+   MOVIMENTO REDUZIDO
+   =================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ===================================================================
+   GRUPOS POR CATEGORIA
+   =================================================================== */
+
+.grupo + .grupo { margin-top: 64px; }
+
+.grupo-cabecalho {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  margin-bottom: 24px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--borda);
+}
+
+.grupo-titulo {
+  font-family: var(--display);
+  font-size: 30px;
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--verde-escuro);
+}
+
+.grupo-contagem {
+  font-family: var(--ui);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--sage);
+}
+
+/* ===================================================================
+   FOTO DO CARTÃO
+   =================================================================== */
+
+.cartao-foto {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 240px;
+  padding: 0;
+  background: var(--borda);
+  border: none;
+  overflow: hidden;
+  cursor: zoom-in;
+}
+
+.cartao-foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* nas fotos de prato o alimento costuma ficar abaixo do centro */
+  object-position: center 58%;
+  transition: transform 640ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.cartao:hover .cartao-foto img { transform: scale(1.06); }
+
+.cartao-ampliar {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(249, 247, 242, 0.92);
+  border-radius: 50%;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity var(--transicao), transform var(--transicao);
+}
+
+.cartao-ampliar svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: var(--verde-escuro);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+
+.cartao:hover .cartao-ampliar,
+.cartao-foto:focus-visible .cartao-ampliar { opacity: 1; transform: translateY(0); }
+
+/* ===================================================================
+   FOTO AMPLIADA
+   =================================================================== */
+
+.lupa {
+  width: min(1000px, calc(100vw - 40px));
+  max-height: min(90vh, 760px);
+  padding: 0;
+  border: none;
+  border-radius: 6px;
+  background: var(--branco);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+}
+
+.lupa::backdrop {
+  background: rgba(20, 24, 19, 0.7);
+  backdrop-filter: blur(3px);
+}
+
+.lupa[open]::backdrop { animation: lupa-veu 320ms ease forwards; }
+.lupa.saindo::backdrop { animation: lupa-veu 260ms ease reverse forwards; }
+
+@keyframes lupa-veu { from { opacity: 0; } to { opacity: 1; } }
+
+/* ---------- a foto que voa (shared element) ---------- */
+
+/* Sai do retângulo da foto clicada e chega no da foto grande. object-fit:cover
+   faz a imagem RE-CORTAR na mudança de proporção, em vez de esticar. */
+.lupa-voo {
+  position: fixed;
+  z-index: 5;
+  margin: 0;
+  object-fit: cover;
+  border-radius: 6px;
+  pointer-events: none;
+  will-change: top, left, width, height;
+}
+
+.lupa-voo[hidden] { display: none; }
+
+/* durante o voo o conteúdo real espera; o JS libera no fim */
+.lupa.voando .lupa-figura { opacity: 0; }
+
+.lupa.voando .lupa-texto {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.lupa-figura { transition: opacity 200ms ease; }
+
+.lupa-texto {
+  transition: opacity 300ms var(--mola), transform 300ms var(--mola);
+}
+
+/* fallback: sem foto para voar, a caixa cresce do ponto clicado */
+.lupa.zoom {
+  transform-origin: var(--lx, 50%) var(--ly, 50%);
+  animation: lupa-zoom 380ms var(--mola);
+}
+
+@keyframes lupa-zoom {
+  from { opacity: 0; transform: scale(0.65); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.lupa.saindo {
+  transform-origin: var(--lx, 50%) var(--ly, 50%);
+  animation: lupa-zoom 260ms var(--saida) reverse forwards;
+}
+
+.lupa-conteudo {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  max-height: inherit;
+}
+
+.lupa-figura {
+  margin: 0;
+  background: var(--borda);
+  min-height: 340px;
+}
+
+.lupa-figura img { width: 100%; height: 100%; object-fit: cover; }
+
+.lupa-texto {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 40px 36px;
+  overflow-y: auto;
+}
+
+.lupa-categoria {
+  margin: 0;
+  font-family: var(--ui);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--sage);
+}
+
+.lupa-nome {
+  margin: 12px 0 0;
+  font-family: var(--display);
+  font-size: 34px;
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--verde-escuro);
+}
+
+.lupa-descricao {
+  margin: 18px 0 0;
+  font-family: var(--corpo);
+  font-size: 16px;
+  line-height: 1.65;
+  color: #4A4A4A;
+}
+
+.lupa-preco {
+  margin: 26px 0 20px;
+  padding-top: 20px;
+  border-top: 1px solid var(--borda);
+  font-family: var(--ui);
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--ouro-forte);
+}
+
+.lupa-fechar {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 2;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(249, 247, 242, 0.94);
+  border: 1px solid var(--borda);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background var(--transicao);
+}
+
+.lupa-fechar:hover { background: var(--borda); }
+
+.lupa-fechar svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: var(--texto);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+
+/* ---------- responsivo dos blocos novos ---------- */
+
+@media (max-width: 1024px) {
+  .grupo + .grupo { margin-top: 52px; }
+  .grupo-titulo { font-size: 26px; }
+  .cartao-foto, .esq-figura { height: 200px; }
+  .lupa-conteudo { grid-template-columns: 1fr; }
+  .lupa-figura { aspect-ratio: 16 / 10; min-height: 0; }
+  .lupa-texto { padding: 28px 26px 32px; }
+  .lupa-nome { font-size: 28px; }
+}
+
+@media (max-width: 600px) {
+  .grupo + .grupo { margin-top: 40px; }
+  .grupo-cabecalho { margin-bottom: 18px; }
+  .grupo-titulo { font-size: 24px; }
+  .cartao-foto, .esq-figura { height: 240px; }
+  .cartao-ampliar { opacity: 1; transform: none; }
+  .lupa { width: calc(100vw - 24px); }
+  .lupa-nome { font-size: 24px; }
+  .lupa-preco { font-size: 20px; margin: 20px 0 16px; padding-top: 16px; }
+}
+
+
+/* ===================================================================
+   ABERTURA
+   Mesma linguagem do portfólio: duas cortinas que se abrem, nome letra
+   a letra, filete e barra de carregamento. Só que na paleta do café.
+   =================================================================== */
+
+:root {
+  --mola: cubic-bezier(0.22, 1, 0.36, 1);
+  --saida: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+html.abertura-ativa,
+html.abertura-ativa body { overflow: hidden; }
+
+/* A abertura: um véu verde-escuro. O nome se revela a partir de uma linha
+   no centro (abrindo para cima e para baixo) enquanto um anel dourado se
+   desenha em volta; depois o círculo "se abre" (máscara radial) e revela o site. */
+.abertura {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(120% 120% at 50% 50%, rgba(212, 165, 116, 0.10), transparent 55%),
+    var(--verde-escuro);
+}
+
+.sem-abertura .abertura { display: none; }
+
+.abertura-palco {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(76vw, 340px);
+  aspect-ratio: 1;
+}
+
+.abertura-anel {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  animation: ab-anel-gira 14s linear infinite;
+}
+
+.abertura-anel circle {
+  fill: none;
+  stroke: var(--ouro);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+/* O nome é UM elemento só (sem cópias). Ele se revela a partir de uma
+   linha fina no centro, abrindo para cima e para baixo, e assenta. */
+.abertura-nome {
+  font-family: var(--display);
+  font-size: clamp(34px, 8.5vw, 60px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: var(--creme);
+  opacity: 0;
+  clip-path: inset(48% 0 48% 0);
+  transform: translateY(4px);
+}
+
+/* A entrada só começa quando o JS adiciona .tocar — assim o relógio da
+   animação e o timer da saída partem do MESMO instante. Sem isto, se o CSS
+   ou a fonte demoram (mobile), o CSS começa tarde e o timer da saída corta
+   a entrada pela metade. */
+.abertura.tocar .abertura-anel circle {
+  animation: ab-anel-traca 1100ms var(--mola) 120ms forwards;
+}
+
+.abertura.tocar .abertura-nome {
+  animation: ab-nome 900ms var(--mola) 240ms forwards;
+}
+
+@keyframes ab-nome {
+  0%   { opacity: 0; clip-path: inset(48% 0 48% 0); transform: translateY(4px); }
+  35%  { opacity: 1; }
+  100% { opacity: 1; clip-path: inset(-4% 0 -4% 0); transform: translateY(0); }
+}
+
+@keyframes ab-anel-traca { to { stroke-dashoffset: 0; } }
+@keyframes ab-anel-gira  { to { transform: rotate(360deg); } }
+
+/* saída: o palco recolhe e o círculo "se abre" (buraco radial que cresce),
+   revelando o site por dentro. --ab-furo é animável via @property. */
+@property --ab-furo {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+
+.abertura.saindo {
+  --ab-furo: 0%;
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, transparent var(--ab-furo), #000 calc(var(--ab-furo) + 0.6%));
+          mask-image: radial-gradient(circle at 50% 50%, transparent var(--ab-furo), #000 calc(var(--ab-furo) + 0.6%));
+  /* ab-furar abre a íris; ab-veu-some é a rede de segurança para navegadores
+     sem suporte a @property (iOS < 16.4), onde a máscara não interpola. */
+  animation: ab-furar 760ms cubic-bezier(0.7, 0, 0.3, 1) forwards,
+             ab-veu-some 780ms linear forwards;
+}
+
+@keyframes ab-veu-some {
+  0%, 68% { opacity: 1; }
+  100%    { opacity: 0; }
+}
+
+.abertura.saindo .abertura-palco {
+  animation: ab-palco-sai 420ms var(--saida) forwards;
+}
+
+@keyframes ab-palco-sai {
+  to { opacity: 0; transform: scale(0.8); }
+}
+
+@keyframes ab-furar {
+  to { --ab-furo: 160%; }
+}
+
+/* ===================================================================
+   ENTRADA DO CONTEÚDO
+   =================================================================== */
+
+[data-entrada] {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 850ms var(--mola) var(--atraso, 0ms),
+    transform 850ms var(--mola) var(--atraso, 0ms);
+}
+
+[data-entrada].entrou { opacity: 1; transform: none; }
+
+/* ===================================================================
+   REVELAÇÃO AO ROLAR
+   =================================================================== */
+
+[data-revelar] {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 620ms var(--mola) var(--atraso, 0ms),
+    transform 620ms var(--mola) var(--atraso, 0ms),
+    box-shadow var(--transicao);
+}
+
+[data-revelar].revelado { opacity: 1; transform: none; }
+
+.cartao.revelado:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--sombra-alta);
+}
+
+/* ===================================================================
+   TROCA DE CATEGORIA
+   =================================================================== */
+
+#grade { transition: opacity 200ms var(--saida), transform 200ms var(--saida); }
+
+#grade.trocando {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.filtro[aria-selected="true"] { animation: pulso-pill 420ms var(--mola); }
+
+@keyframes pulso-pill {
+  0%   { transform: scale(1); }
+  42%  { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+
+/* ===================================================================
+   MOVIMENTO REDUZIDO
+   =================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  #abertura { display: none; }
+
+  [data-entrada],
+  [data-entrada].entrou,
+  [data-revelar],
+  [data-revelar].revelado {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  #grade.trocando { opacity: 1; transform: none; }
+  .filtro[aria-selected="true"] { animation: none; }
+
+  .lupa.zoom, .lupa.saindo { animation: none; }
+  .lupa[open]::backdrop, .lupa.saindo::backdrop { animation: none; }
+  .lupa-voo { display: none !important; }
+  .lupa.voando .lupa-figura,
+  .lupa.voando .lupa-texto { opacity: 1; transform: none; }
+}
+
+/* ===================================================================
+   CARROSSEL DA CAPA
+   Destaques do cardápio.
+   =================================================================== */
+
+.hero-fotos {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  overflow: hidden;
+}
+
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 900ms var(--saida);
+}
+
+.hero-slide.ativo { opacity: 1; }
+
+.hero-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 52%;
+  transform: scale(1.04);
+  transition: transform 7000ms linear;
+}
+
+/* leve aproximação enquanto a foto está em cena */
+.hero-slide.ativo img { transform: scale(1.1); }
+
+/* ---------- dados do prato ---------- */
+
+/* é um <button>: clicar abre a explicação do prato em destaque */
+.hero-prato {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  max-width: 34ch;
+  margin-top: 24px;
+  padding: 20px 0 0;
+  border: none;
+  border-top: 1px solid rgba(249, 247, 242, 0.24);
+  background: none;
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.hero-prato-ver {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 10px;
+  font-family: var(--ui);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--ouro);
+  transition: gap var(--transicao);
+}
+
+.hero-prato-ver svg {
+  width: 13px;
+  height: 13px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.hero-prato:hover .hero-prato-ver { gap: 9px; }
+.hero-prato:hover .hero-prato-nome { color: #fff; }
+.hero-prato:active { transform: scale(0.985); }
+.hero-prato:focus-visible { outline: 2px solid var(--ouro); outline-offset: 6px; }
+
+/* foto emoldurada do destaque também é clicável */
+.hero-foto-botao {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.hero-foto-botao:focus-visible { outline: 2px solid var(--ouro); outline-offset: 3px; }
+.hero-foto-botao img { transition: transform 520ms var(--mola); }
+.hero-foto:hover .hero-foto-botao img { transform: scale(1.05); }
+
+.hero-prato.trocando { opacity: 0; transform: translateY(6px); }
+
+.hero-prato:not(.trocando) {
+  opacity: 1;
+  transform: none;
+  transition: opacity 420ms var(--mola), transform 420ms var(--mola);
+}
+
+.hero-prato-topo {
+  font-family: var(--ui);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ouro);
+}
+
+.hero-prato-nome {
+  font-family: var(--display);
+  font-size: 26px;
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--creme);
+  text-shadow: 0 1px 14px rgba(0, 0, 0, 0.45);
+}
+
+.hero-prato-preco {
+  margin-top: 2px;
+  font-family: var(--ui);
+  font-size: 15px;
+  font-weight: 600;
+  color: rgba(249, 247, 242, 0.9);
+}
+
+/* ---------- controles ---------- */
+
+.hero-controles {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 22px;
+}
+
+.hero-seta {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(249, 247, 242, 0.1);
+  border: 1px solid rgba(249, 247, 242, 0.32);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background var(--transicao), border-color var(--transicao);
+}
+
+.hero-seta:hover {
+  background: rgba(249, 247, 242, 0.22);
+  border-color: var(--creme);
+}
+
+.hero-seta svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: var(--creme);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.hero-pontos {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hero-ponto {
+  position: relative;
+  width: 26px;
+  height: 3px;
+  padding: 0;
+  background: rgba(249, 247, 242, 0.3);
+  border: none;
+  border-radius: 999px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: background var(--transicao), width var(--transicao);
+}
+
+.hero-ponto:hover { background: rgba(249, 247, 242, 0.6); }
+
+/* o ponto ativo é a "barra de progresso": o trilho fica apagado e o
+   preenchimento dourado cresce da esquerda no ritmo do carrossel */
+.hero-ponto[aria-selected="true"] {
+  width: 44px;
+  background: rgba(249, 247, 242, 0.22);
+}
+
+.hero-ponto[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--ouro);
+  transform: scaleX(0);
+  transform-origin: left center;
+  animation: cap-progresso var(--cap-dur, 5.5s) linear forwards;
+}
+
+.hero-pontos.pausado .hero-ponto[aria-selected="true"]::after {
+  animation-play-state: paused;
+}
+
+@keyframes cap-progresso { to { transform: scaleX(1); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-ponto[aria-selected="true"]::after { animation: none; transform: scaleX(1); }
+}
+
+@media (max-width: 600px) {
+  .hero-prato {
+    max-width: none;
+    margin-top: 16px;
+    padding-top: 14px;
+    align-items: center;
+  }
+  .hero-prato-nome { font-size: 20px; }
+  .hero-prato-preco { font-size: 14px; }
+  .hero-controles { justify-content: center; margin-top: 16px; }
+  .hero-seta { width: 32px; height: 32px; }
+  .hero-ponto { width: clamp(12px, 5vw, 24px); }
+  .hero-pontos { gap: 6px; }
+  .hero-controles { gap: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-slide img,
+  .hero-slide.ativo img { transform: none; transition: none; }
+  .hero-slide { transition: none; }
+}
+
+/* ===================================================================
+   CAPA EM DUAS PARTES
+   As fotos do cardápio são retrato. Numa faixa de 400px o recorte não
+   mostra o prato, então a foto vai emoldurada e o fundo é ela mesma,
+   desfocada, só para dar cor e ambiente.
+   =================================================================== */
+
+.hero-slide img {
+  filter: blur(44px) saturate(0.92) brightness(0.85);
+  transform: scale(1.25);
+}
+
+.hero-slide.ativo img { transform: scale(1.3); }
+
+.hero-conteudo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 40px;
+}
+
+.hero-texto { min-width: 0; }
+
+/* ---------- moldura giratória ---------- */
+
+.hero-vitrine {
+  position: relative;
+  width: 272px;
+  height: 344px;
+  flex-shrink: 0;
+}
+
+.hero-foto {
+  margin: 0;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.2);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.42);
+  opacity: 0;
+  transform: scale(0.96) translateY(8px);
+  transition: opacity 620ms var(--saida), transform 620ms var(--mola);
+}
+
+.hero-foto.ativo { opacity: 1; transform: none; }
+
+.hero-foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 55%;
+}
+
+@media (max-width: 1024px) {
+  .hero-vitrine { width: 200px; height: 250px; }
+  .hero-conteudo { gap: 22px; }
+  .hero-ponto { width: 20px; }
+}
+
+@media (max-width: 600px) {
+  /* Espaço não dá para moldura: a foto vira o fundo, sem desfoque, e o
+     véu do celular já é forte o bastante para o texto ler por cima. */
+  .hero { height: 336px; }
+  .hero-conteudo { grid-template-columns: 1fr; gap: 0; }
+  .hero-vitrine { display: none; }
+  .hero-texto { text-align: left; }
+  .hero-prato { align-items: flex-start; }
+  .hero-controles { justify-content: flex-start; }
+
+  .hero-slide img,
+  .hero-slide.ativo img {
+    filter: none;
+    transform: scale(1.02);
+    object-position: center 48%;
+  }
+
+  .hero-veu {
+    background: linear-gradient(180deg, rgba(16, 21, 15, 0.5) 0%, rgba(16, 21, 15, 0.6) 50%, rgba(20, 28, 20, 0.78) 100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-foto { transition: none; }
+}
+
+
+.cabecalho-conteudo { justify-content: space-between; }
+.demo { color: var(--verde-escuro); font: 500 13px var(--ui); text-decoration: none; border: 1px solid var(--sage); padding: 8px 14px; border-radius: 30px; }
+.demo:hover { background: var(--borda); }
+footer { padding: 22px 5vw; background: var(--verde-escuro); color: var(--creme); font: 400 14px/1.6 var(--ui); text-align: center; }
+.via-portfolio [data-entrada] { transition-delay: 0ms; }
+.via-portfolio #abertura { transition: transform 620ms cubic-bezier(.65,0,.2,1); }
+.via-portfolio #abertura.subindo { transform: translateY(-100%); }
+.hero-foto:not(.ativo) { pointer-events:none; }

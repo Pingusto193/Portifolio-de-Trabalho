@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portfólio de Cleyton Rodrigues Pedroza — Desenvolvimento de Sistemas, cardápio digital do Caffè 54, currículo e trajetória.">
+    <meta name="theme-color" content="#080808">
+    <meta property="og:title" content="Cleyton Rodrigues Pedroza — Portfólio">
+    <meta property="og:description" content="Conheça o cardápio digital que desenvolvi para o Caffè 54, meu currículo e minha trajetória.">
+    <meta property="og:type" content="website">
+    <title>Cleyton Rodrigues Pedroza — Portfólio</title>
+    <link rel="icon" type="image/png" href="assets/imagens/icone.png">
+    <link rel="preload" href="assets/fontes/manrope.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fontes/cocogoose.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="assets/css/estilo.css">
+    <link rel="stylesheet" href="assets/css/efeitos.css">
+    <script src="assets/js/efeitos.js"></script>
+    <link rel="stylesheet" href="assets/fundo/fundo.css">
+    <script src="assets/fundo/fundo.js" defer></script>
+</head>
+
+<body class="pagina-inicio">
+    <div id="fundo-ondas" aria-hidden="true"></div>
+
+    <main class="page">
+        <header class="top-bar">
+            <span class="marca">
+                <span class="marca__texto">Cleyton Rodrigues Pedroza<span>Portfólio</span></span>
+            </span>
+            <nav class="Nav_Menu" aria-label="Navegação principal">
+                <ul>
+                    <li><a href="index.html" aria-current="page">Início</a></li>
+                    <li><a href="projetos.html">Projetos</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <section class="section hero" id="inicio">
+            <div class="section__content hero__content">
+                <div class="hero__text">
+                    <p class="eyebrow" data-entrada="0">Portfólio de trabalho</p>
+                    <h1 class="hero__titulo" data-entrada="1">Cleyton Rodrigues<span>Pedroza</span></h1>
+                    <p class="hero__papel" data-entrada="2">
+                        Meu foco é <span class="hero__rotador" id="foco-rotativo">Desenvolvimento de Sistemas</span>
+                    </p>
+                    <p class="hero__lead" data-entrada="3">
+                        Aqui você encontra meu currículo, um pouco da minha história e o cardápio
+                        digital que desenvolvi como proposta para a cafeteria Caffè 54.
+                    </p>
+
+                </div>
+
+                <div class="hero__photo" data-entrada="3">
+                    <div class="retrato">
+                        <img class="Foto_oculos" src="assets/imagens/cleyton.jpg"
+                             alt="Cleyton Rodrigues Pedroza" fetchpriority="high">
+                        <span class="retrato__aro" aria-hidden="true"></span>
+                    </div>
+                    <p class="retrato__legenda">
+                        <span>Cleyton Rodrigues Pedroza</span>
+                        <span class="retrato__data">11/10/2008</span>
+                    </p>
+                </div>
+            </div>
+
+            <a class="rolar" href="#sobre" data-entrada="6">
+                <span class="rolar__texto">Role para conhecer</span>
+                <span class="rolar__trilho" aria-hidden="true"><span class="rolar__ponto"></span></span>
+            </a>
+        </section>
+
+        <section class="section sobre" id="sobre">
+            <div class="section__header">
+                <h2 class="Quem_sou_eu" data-reveal="sobe">Quem sou eu?</h2>
+            </div>
+            <div class="section__content">
+                <p class="Texto_Sobre_Mim">Sou uma pessoa que não gosta de deixar as coisas para depois. Mesmo quando
+                    tenho tempo de sobra, prefiro realizar logo as tarefas para me livrar delas. Ao mesmo tempo, acabo
+                    procrastinando. Quando isso acontece, lembro que sempre existe alguém que não perdeu para a
+                    procrastinação, e isso me faz continuar para não ficar para trás. É como se houvesse uma competição
+                    na minha cabeça; gosto da sensação de já ter concluído algo enquanto outros ainda estão fazendo.
+                    Também sou um pouco ciumento: quando percebo que estou ficando atrás de alguém em algum aspecto, me
+                    esforço ainda mais para tentar passar, mas sempre tentando ser respeitoso.</p>
+            </div>
+        </section>
+
+        <section class="section curriculo" id="curriculo" aria-labelledby="titulo-curriculo">
+            <div class="section__header">
+                <h2 id="titulo-curriculo">Meu currículo</h2>
+            </div>
+            <article class="section__content curriculo__card" aria-labelledby="nome-curriculo">
+                <header class="curriculo__cabecalho">
+                    <h3 id="nome-curriculo">Cleyton Rodrigues <span>Pedroza</span></h3>
+                    <address class="curriculo__contatos">
+                        <p>
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M20 10c0 5.5-8 12-8 12S4 15.5 4 10a8 8 0 1 1 16 0Z"/>
+                                <circle cx="12" cy="10" r="2.8"/>
+                            </svg>
+                            <span>Rua Leonel Pereira, 2167, Cachoeira do Bom Jesus<br>Florianópolis, SC · CEP 88056-500</span>
+                        </p>
+                        <a href="tel:+5548988129988">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M7.8 3H4.6A1.6 1.6 0 0 0 3 4.8C4 13.1 10.9 20 19.2 21a1.6 1.6 0 0 0 1.8-1.6v-3.2L16 14l-2.2 2a16.5 16.5 0 0 1-5.8-5.8L10 8Z"/>
+                            </svg>
+                            <span>+55 (48) 98812-9988</span>
+                        </a>
+                        <a href="mailto:cleytonrodriguespedroza@gmail.com">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <rect x="2" y="4.5" width="20" height="15" rx="3"/>
+                                <path d="m3 6 9 7 9-7"/>
+                            </svg>
+                            <span>cleytonrodriguespedroza<wbr>@gmail.com</span>
+                        </a>
+                    </address>
+                </header>
+
+                <div class="curriculo__conteudo">
+                    <div class="curriculo__coluna">
+                        <section>
+                            <h4>Perfil</h4>
+                            <p>Gosto de entender por que um programa falhou, corrigir o erro e testar a solução.
+                                No projeto <a href="projetos.html">Caffè 54</a>, desenvolvi um cardápio
+                                digital e um painel para a equipe atualizar fotos, preços e destaques.</p>
+                        </section>
+                        <section>
+                            <h4>Competências</h4>
+                            <dl class="curriculo__competencias">
+                                <div>
+                                    <dt>Foco</dt>
+                                    <dd>Concentro minha atenção na tarefa até concluir o que combinei.</dd>
+                                </div>
+                                <div>
+                                    <dt>Adaptação</dt>
+                                    <dd>Ajusto minha forma de trabalhar quando as prioridades mudam.</dd>
+                                </div>
+                                <div>
+                                    <dt>Comunicação</dt>
+                                    <dd>Procuro explicar minhas ideias com clareza e ouvir o outro lado.</dd>
+                                </div>
+                                <div>
+                                    <dt>Paciência</dt>
+                                    <dd>Mantenho a calma quando surge um imprevisto.</dd>
+                                </div>
+                            </dl>
+                        </section>
+                    </div>
+
+                    <div class="curriculo__coluna">
+                        <section>
+                            <h4>Formação</h4>
+                            <p class="curriculo__curso">Técnico em Desenvolvimento de Sistemas</p>
+                            <p>SENAI · Florianópolis, SC</p>
+                            <p class="curriculo__periodo"><time datetime="2024-02">Fevereiro de 2024</time> a <time datetime="2025-12">dezembro de 2025</time></p>
+                            <p class="curriculo__conclusao">
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <circle cx="12" cy="12" r="9"/>
+                                    <path d="m8 12 3 3 5-6"/>
+                                </svg>
+                                Curso concluído
+                            </p>
+                        </section>
+                        <section>
+                            <h4>Idiomas</h4>
+                            <dl class="curriculo__idiomas">
+                                <div><dt>Inglês</dt><dd>Intermediário</dd></div>
+                                <div><dt>Espanhol</dt><dd>Básico</dd></div>
+                            </dl>
+                        </section>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <section class="section memorial" id="memorial">
+            <div class="section__header">
+                <h2 class="Meu_Memorial">Meu memorial</h2>
+            </div>
+            <div class="section__content memorial__content">
+                <p class="Texto_Memorial">Espero que, com a minha capacidade de resolver problemas, assumir
+                    responsabilidades e fazer o que precisa ser feito sem reclamar, eu consiga me tornar um profissional
+                    de sucesso no futuro. Acredito que disciplina e foco podem me ajudar a construir uma carreira sólida
+                    e alcançar tudo o que planejo.</p>
+            </div>
+        </section>
+
+        <section class="section split" id="objetivos">
+            <div class="split__column">
+                <h2 class="Objetivos">Objetivos</h2>
+                <p class="Texto_Objetivos">Tenho como objetivo atingir várias metas ao longo da minha vida. A cada fase
+                    que passa, novos objetivos surgem, trazendo ainda mais coisas para buscar. Não costumo ter um único
+                    objetivo fixo o tempo todo; estou sempre criando novas metas conforme vou evoluindo e entendendo
+                    melhor o que quero para o meu futuro.</p>
+            </div>
+            <div class="split__column">
+                <h2 class="Interesses">Interesses</h2>
+                <p class="Texto_Interesses">Gosto de jogar Clash Royale e de passar meu tempo vendo TikTok. Tenho
+                    bastante disciplina para ir à academia, tanto que raramente falto. Também gosto de sair para festas;
+                    não que eu vá sempre, mas quando vou aproveito bastante.</p>
+            </div>
+        </section>
+
+    </main>
+</body>
+
+</html>

@@ -1,0 +1,814 @@
+@font-face {
+  font-family: "Manrope";
+  src: url("../fontes/manrope.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Cocogoose";
+  src: url("../fontes/cocogoose.woff2") format("woff2");
+  font-display: swap;
+  /* A Manrope fornece os algarismos ausentes na versão de demonstração. */
+  unicode-range: U+0-2F, U+3A-10FFFF;
+}
+
+@font-face {
+  font-family: "Ghrathe";
+  src: url("../fontes/ghrathe.woff2") format("woff2");
+  font-display: swap;
+}
+
+:root {
+  --content-max: 1220px;
+  --card-bg: rgba(10, 10, 10, 0.74);
+  --border: rgba(255, 255, 255, 0.18);
+  --shadow: 0 18px 46px rgba(0, 0, 0, 0.55);
+  --glass-blur: blur(18px);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+
+html::-webkit-scrollbar {
+  display: none;
+}
+
+body {
+  font-family: "Cocogoose", "Manrope", "Segoe UI", sans-serif;
+  color: #fff;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+  background: #000;
+}
+
+#fundo-ondas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: #000;
+}
+
+.page {
+  position: relative;
+  z-index: 1;
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: 32px 24px 80px;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(56px, 8vw, 108px);
+}
+
+.top-bar {
+  position: sticky;
+  top: 16px;
+  z-index: 100;
+  background: rgba(10, 10, 10, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  padding: 12px 24px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  align-self: center;
+  width: 100%;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.top-bar:hover {
+  background: rgba(20, 20, 20, 0.7);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+}
+
+.Nav_Menu ul {
+  list-style: none;
+  display: flex;
+  gap: 40px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.Nav_Menu a {
+  background-color: transparent;
+  color: #fff;
+  padding: 8px 16px;
+  border-radius: 6px;
+  text-decoration: none;
+  display: inline-block;
+  transition: transform 0.3s ease, background-color 0.3s ease, color 0.3s ease;
+  transform-origin: center;
+}
+
+.section {
+  width: 100%;
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1), transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.section.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.section__header {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.section__content {
+  background: var(--card-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  padding: 32px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.hero__content {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  align-items: center;
+  gap: 32px;
+}
+
+.Quem_sou_eu {
+  font-size: 42px;
+  font-family: "Cocogoose", "Manrope", "Segoe UI", sans-serif;
+  margin-bottom: 18px;
+  text-shadow: #000 1px 1px 25px;
+}
+
+.Texto_Sobre_Mim {
+  font-size: 18px;
+  line-height: 1.6;
+  margin-bottom: 18px;
+}
+
+.Foto_oculos {
+  width: 100%;
+  max-width: 430px;
+  border-radius: 14px;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+  transition: transform 0.3s ease, background-color 0.3s ease, color 0.3s ease;
+  transform-origin: center;
+}
+
+.Foto_oculos:hover {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 15px 35px rgba(255, 255, 255, 0.15);
+}
+
+.Texto_Memorial {
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+.split {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 24px;
+}
+
+.split__column {
+  background: var(--card-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  padding: 28px;
+  display: grid;
+  gap: 12px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.Objetivos,
+.Interesses {
+  font-family: "Cocogoose", "Manrope", "Segoe UI", sans-serif;
+  font-size: clamp(28px, 3.6vw, 40px);
+  text-shadow: #000 1px 1px 25px;
+}
+
+.Texto_Objetivos,
+.Texto_Interesses {
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+.video .Will {
+  display: block;
+}
+
+@media (max-width: 860px) {
+  .page {
+    padding: 16px 12px 60px;
+  }
+
+  .hero__content {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero__photo {
+    order: -1;
+  }
+
+  .memorial__content {
+    text-align: center;
+  }
+}
+
+/* Efeito de brilho suave (glow) nos cartões quando o mouse passa */
+.section__content,
+.split__column {
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.section__content:hover,
+.split__column:hover {
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), 0 0 20px rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.3);
+  transform: translateY(-4px);
+  /* Levantamento sutil */
+}
+
+/* ── CURRÍCULO ─────────────────────────────── */
+
+.curriculo__card {
+  --espaco-cv: clamp(22px, 3vw, 40px);
+  padding: var(--espaco-cv);
+  border-radius: 22px;
+  background:
+    radial-gradient(ellipse at top left, rgba(var(--acento-rgb), 0.12), transparent 51%),
+    radial-gradient(ellipse at bottom right, rgba(var(--acento-2-rgb), 0.09), transparent 54%),
+    var(--card-bg);
+  color: rgba(255, 255, 255, 0.83);
+  font-size: clamp(16px, 1.35vw, 17px);
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.curriculo__cabecalho {
+  padding-bottom: var(--espaco-cv);
+  border-bottom: 1px solid var(--border);
+}
+
+.curriculo__card h3,
+.curriculo__card h4 {
+  color: #fff;
+  font-family: "Cocogoose", var(--fonte-ui);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.curriculo__card h3 {
+  font-size: clamp(26px, 3.3vw, 40px);
+  text-wrap: balance;
+}
+
+.curriculo__card h3 span {
+  background: linear-gradient(100deg, var(--acento), var(--acento-2));
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.curriculo__contatos {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px 24px;
+  margin-top: 20px;
+  font-size: 0.94em;
+  line-height: 1.55;
+  font-style: normal;
+}
+
+.curriculo__contatos > *,
+.curriculo__conclusao {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+}
+
+.curriculo__contatos span {
+  min-width: 0;
+}
+
+.curriculo__card svg {
+  flex: none;
+  width: 1.2em;
+  height: 1.2em;
+  margin-top: 0.18em;
+  color: var(--acento);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.curriculo__card a {
+  color: var(--acento);
+  text-underline-offset: 0.22em;
+}
+
+.curriculo__contatos a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.curriculo__card a:hover,
+.curriculo__card a:focus-visible {
+  color: #fff;
+  text-decoration: underline;
+}
+
+.curriculo__conteudo {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: var(--espaco-cv);
+  padding-top: var(--espaco-cv);
+}
+
+.curriculo__coluna {
+  display: grid;
+  align-content: start;
+  gap: var(--espaco-cv);
+  min-width: 0;
+}
+
+.curriculo__coluna + .curriculo__coluna {
+  border-left: 1px solid var(--border);
+  padding-left: var(--espaco-cv);
+}
+
+.curriculo__card h4 {
+  font-size: clamp(21px, 2vw, 26px);
+  margin-bottom: 14px;
+}
+
+.curriculo__card dt,
+.curriculo__curso {
+  color: #fff;
+  font-weight: 700;
+}
+
+.curriculo__competencias {
+  display: grid;
+  gap: 14px;
+}
+
+.curriculo__competencias > div {
+  display: grid;
+  grid-template-columns: 8.2em 1fr;
+  gap: 0 12px;
+}
+
+.curriculo__competencias dt {
+  color: var(--acento);
+}
+
+.curriculo__periodo {
+  font-size: 0.92em;
+  color: rgba(255, 255, 255, 0.74);
+}
+
+.curriculo__conclusao {
+  color: var(--acento);
+  margin: 8px 0 14px;
+  font-size: 0.92em;
+  font-weight: 700;
+}
+
+.curriculo__idiomas > div {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  padding-block: 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+@media (min-width: 740px) and (max-width: 1050px) {
+  .curriculo__contatos {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    row-gap: 8px;
+  }
+
+  .curriculo__contatos p {
+    grid-row: span 2;
+  }
+}
+
+@media (max-width: 739px) {
+  .curriculo__contatos {
+    flex-direction: column;
+  }
+
+  .curriculo__contatos > * {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 960px) {
+  .curriculo__conteudo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .curriculo__coluna + .curriculo__coluna {
+    border-left: 0;
+    padding-left: 0;
+    border-top: 1px solid var(--border);
+    padding-top: var(--espaco-cv);
+  }
+}
+
+@media (max-width: 620px) {
+  .curriculo__competencias > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (forced-colors: active) {
+  .curriculo__card h3 span {
+    color: CanvasText;
+  }
+}
+
+/* --- Rótulo de seção ---------------------------------------------------- */
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.56);
+  font: 400 12px / 1.4 var(--fonte-num, "Segoe UI", Arial, sans-serif);
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+}
+
+.eyebrow::before {
+  content: "";
+  width: 26px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--acento, #f2f2f2), transparent);
+}
+
+/* --- Títulos de seção --------------------------------------------------- */
+
+.section__header h1,
+.section__header h2 {
+  font-family: "Cocogoose", "Manrope", "Segoe UI", sans-serif;
+  font-size: clamp(32px, 5vw, 52px);
+  line-height: 1.08;
+  letter-spacing: -0.5px;
+  text-wrap: balance;
+  text-shadow: 0 10px 34px rgba(0, 0, 0, 0.55);
+}
+
+/* --- Herói --------------------------------------------------------------- */
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.hero__content {
+  position: relative;
+  overflow: hidden;
+  gap: clamp(28px, 4vw, 52px);
+  padding: clamp(26px, 4vw, 46px);
+  border-radius: 26px;
+}
+
+.hero__content::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(120% 90% at 10% 0%, rgba(var(--acento-rgb, 242, 242, 242), 0.15), transparent 55%),
+    radial-gradient(90% 80% at 100% 100%, rgba(var(--acento-2-rgb, 184, 184, 184), 0.13), transparent 58%);
+}
+
+.hero__text {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  align-content: center;
+  gap: 18px;
+}
+
+.hero__titulo {
+  display: grid;
+  overflow-wrap: anywhere;
+  margin: 0;
+  font-family: "Cocogoose", "Manrope", "Segoe UI", sans-serif;
+  font-size: clamp(36px, 6.2vw, 70px);
+  line-height: 1.02;
+  letter-spacing: -1px;
+  text-shadow: 0 12px 38px rgba(0, 0, 0, 0.6);
+}
+
+.hero__titulo span {
+  background: linear-gradient(100deg, var(--acento, #f2f2f2), var(--acento-2, #b8b8b8));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  text-shadow: none;
+}
+
+.hero__papel {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.84);
+  font: 400 clamp(15px, 2vw, 19px) / 1.5 var(--fonte-num, "Segoe UI", Arial, sans-serif);
+}
+
+.hero__rotador {
+  color: var(--acento, #f2f2f2);
+  font-weight: 600;
+}
+
+.hero__papel { display: flex; flex-wrap: wrap; align-items: center; gap: .3em .45em; }
+.hero__rotador { display: inline-flex; min-width: 0; max-width: 100%; }
+.foco-rotativo { max-width: 100%; }
+.foco-rotativo__palavra { overflow: hidden; padding-block: .15em; }
+@media (max-width: 380px) { .hero__papel { font-size: 14px; } }
+
+.hero__lead {
+  max-width: 56ch;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 17px;
+  line-height: 1.72;
+}
+
+/* --- Botões -------------------------------------------------------------- */
+
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 50px;
+  padding: 13px 24px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  cursor: pointer;
+  text-decoration: none;
+  font-family: "Cocogoose", "Manrope", "Segoe UI", sans-serif;
+  font-size: 15px;
+  letter-spacing: 0.4px;
+  transition:
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.3s ease,
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    color 0.3s ease;
+}
+
+.botao--primario {
+  background: linear-gradient(120deg, var(--acento, #f2f2f2), var(--acento-2, #b8b8b8));
+  color: #101010;
+  box-shadow: 0 14px 34px rgba(var(--acento-rgb, 242, 242, 242), 0.26);
+}
+
+.botao--primario:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 20px 44px rgba(var(--acento-rgb, 242, 242, 242), 0.4);
+}
+
+.botao--fantasma {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.2);
+  color: #fff;
+}
+
+.botao--fantasma:hover {
+  transform: translateY(-3px);
+  border-color: rgba(var(--acento-rgb, 242, 242, 242), 0.5);
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.botao__seta {
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.botao:hover .botao__seta {
+  transform: translateX(4px);
+}
+
+/* --- Retrato ------------------------------------------------------------- */
+
+.hero__photo {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-content: center;
+  align-content: center;
+  justify-items: center;
+  gap: 18px;
+}
+
+.retrato {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+}
+
+.retrato .Foto_oculos {
+  display: block;
+  width: 100%;
+  max-width: none;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center 22%;
+  border-radius: 22px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+
+.retrato__aro {
+  position: absolute;
+  inset: -12px;
+  border: 1px solid rgba(var(--acento-rgb, 242, 242, 242), 0.34);
+  border-radius: 30px;
+  pointer-events: none;
+}
+
+.retrato__legenda {
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  margin: 0;
+  text-align: center;
+}
+
+.retrato__legenda > span:first-child {
+  font-family: "Ghrathe", sans-serif;
+  font-size: 26px;
+  text-shadow: #000 1px 1px 20px;
+}
+
+.retrato__data {
+  color: rgba(255, 255, 255, 0.5);
+  font: 400 12px / 1 var(--fonte-num, "Segoe UI", Arial, sans-serif);
+  letter-spacing: 0.2em;
+}
+
+/* --- Indicador de rolagem ------------------------------------------------ */
+
+.rolar {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  width: fit-content;
+  margin: 26px auto 0;
+  color: rgba(255, 255, 255, 0.58);
+  text-decoration: none;
+  font: 400 11px / 1 var(--fonte-num, "Segoe UI", Arial, sans-serif);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  transition: color 0.3s ease;
+}
+
+.rolar:hover {
+  color: #fff;
+}
+
+.rolar__trilho {
+  position: relative;
+  width: 22px;
+  height: 36px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 999px;
+}
+
+.rolar__ponto {
+  position: absolute;
+  top: 7px;
+  left: 50%;
+  width: 4px;
+  height: 4px;
+  margin-left: -2px;
+  border-radius: 50%;
+  background: var(--acento, #f2f2f2);
+  animation: rolarPonto 1.9s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@keyframes rolarPonto {
+  0%   { opacity: 0; transform: translateY(0); }
+  25%  { opacity: 1; }
+  75%  { opacity: 1; transform: translateY(16px); }
+  100% { opacity: 0; transform: translateY(16px); }
+}
+
+/* --- Objetivos e interesses ---------------------------------------------- */
+
+.split__column .Objetivos,
+.split__column .Interesses {
+  margin-top: 4px;
+  letter-spacing: -0.4px;
+}
+
+.split__column .eyebrow {
+  margin-bottom: 2px;
+}
+
+/* --- Vídeo --------------------------------------------------------------- */
+
+/* O clipe é um meme solto logo abaixo de Objetivos e Interesses, sem título
+   próprio: encosta no bloco de cima anulando parte do gap do .page. */
+.video {
+  margin-top: calc(24px - clamp(56px, 8vw, 108px));
+}
+
+/* A moldura acompanha a proporção nativa do clipe (1552x1080) para não
+   recortar a cena. */
+.video__moldura {
+  position: relative;
+  width: min(100%, 760px);
+  margin: 0 auto;
+  aspect-ratio: 1552 / 1080;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  background: #080808;
+}
+
+/* O clipe tem fundo claro: uma vinheta o costura ao restante da página. */
+.video__moldura::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(6, 6, 6, 0.45), transparent 22%, transparent 74%, rgba(6, 6, 6, 0.55)),
+    radial-gradient(120% 100% at 50% 50%, transparent 45%, rgba(6, 6, 6, 0.4));
+}
+
+.video .Will {
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  object-fit: cover;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+@media (max-width: 860px) {
+  .hero__content {
+    text-align: left;
+  }
+
+  .hero__text {
+    justify-items: start;
+  }
+
+  /* O retrato vem primeiro no celular: limitá-lo mantém nome e função
+     visíveis já na primeira tela. */
+  .retrato {
+    max-width: 240px;
+  }
+
+  .retrato__legenda > span:first-child {
+    font-size: 22px;
+  }
+
+  .hero__photo {
+    gap: 12px;
+  }
+
+  .rolar {
+    display: none;
+  }
+}
+
+@media (max-width: 360px) {
+  .hero__titulo {
+    font-size: 10vw;
+  }
+}

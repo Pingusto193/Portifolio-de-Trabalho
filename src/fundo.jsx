@@ -1,0 +1,96 @@
+import { createElement } from 'react';
+import { createRoot } from 'react-dom/client';
+import LineWaves from './LineWaves';
+import RotatingText from './RotatingText';
+import { useReducedMotion } from 'motion/react';
+import TechText from './TechText';
+import Magnet from './Magnet';
+
+const container = document.getElementById('fundo-ondas');
+if (container) {
+  createRoot(container).render(createElement(LineWaves, {
+    color1: '#ffffff',
+    color2: '#ffffff',
+    color3: '#ffffff',
+    speed: 0.3,
+    lineCount: 68,
+    lineWidth: 0.8,
+    highlight: 0.89,
+    warpIntensity: 1,
+    rotation: -33,
+    enableMouseInteraction: true,
+    glow: 0.25,
+    mouseInfluence: 3
+  }));
+}
+
+function FocoRotativo() {
+  const reduzirMovimento = useReducedMotion();
+  return createElement(RotatingText, {
+    texts: ['Desenvolvimento de Sistemas', 'Programação Web', 'Internet das Coisas'],
+    effect: 'blur',
+    direction: 'down',
+    highlight: false,
+    animatePresenceMode: 'sync',
+    staggerFrom: 'last',
+    staggerDuration: 0.025,
+    rotationInterval: 2800,
+    pauseOnHover: true,
+    auto: !reduzirMovimento,
+    mainClassName: 'foco-rotativo',
+    splitLevelClassName: 'foco-rotativo__palavra'
+  });
+}
+
+const foco = document.getElementById('foco-rotativo');
+if (foco) createRoot(foco).render(createElement(FocoRotativo));
+
+document.querySelectorAll('[data-tech-text]').forEach(container => {
+  const text = container.dataset.techText || container.textContent.trim();
+  container.textContent = '';
+    const isProjectTitle = text === 'Caffè 54';
+  createRoot(container).render(createElement(TechText, {
+    text,
+    fontWeight: 700,
+      fontSize: isProjectTitle ? 88 : 72,
+    align: 'left',
+    color: 'currentColor',
+    accentColor: '#ffffff',
+    reveal: 'area',
+    dashLength: 4,
+    dashGap: 2,
+    specks: 0,
+    intro: 'type',
+    introDuration: 1.2,
+    clickKick: true,
+      bounce: isProjectTitle ? 0.72 : 0.4,
+    guides: false,
+    reach: 180,
+    softness: 0.85,
+    lineStyle: 'solid',
+    strokeWidth: 1,
+    labels: false,
+    className: 'titulo-tech'
+  }));
+});
+
+document.querySelectorAll('[data-magnet-link]').forEach(slot => {
+  const link = slot.querySelector('a');
+  if (!link) return;
+  const props = {
+    href: link.getAttribute('href'),
+    className: link.className,
+    target: link.getAttribute('target') || undefined,
+    rel: link.getAttribute('rel') || undefined
+  };
+  const content = link.innerHTML;
+  slot.textContent = '';
+  createRoot(slot).render(createElement(Magnet, {
+    padding: 90,
+    magnetStrength: 2,
+    maxOffset: 24,
+    tilt: 2,
+    scale: 1.03,
+    wrapperClassName: 'magnet-link-wrapper'
+  }, createElement('a', { ...props, dangerouslySetInnerHTML: { __html: content } })));
+});
