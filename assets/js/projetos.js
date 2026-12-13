@@ -24,10 +24,12 @@
         evento.shiftKey || evento.altKey || reduzirMovimento.matches || !imagem.animate ||
         !imagem.naturalWidth) return;
 
+    const origem = evento.target.closest("a");
+    if (!origem) return;
     evento.preventDefault();
     if (capa) return;
-    const destino = evento.currentTarget.href;
-    const { top, left, width, height } = previa.getBoundingClientRect();
+    const destino = origem.href;
+    const { top, left, width, height } = origem.getBoundingClientRect();
     const foto = imagem.cloneNode();
     capa = document.createElement("div");
     capa.className = "capa-cardapio";
@@ -35,12 +37,12 @@
     capa.append(document.getElementById("caffe54").textContent, foto);
     document.body.append(capa);
 
-    // A foto parte da sua posição real, inclusive depois de rolar a página.
+    // O retângulo já inclui o deslocamento magnético no instante do clique.
     const opcoes = { duration: 720, fill: "forwards" };
     try {
       const expansao = capa.animate([
         { top: top + "px", left: left + "px", width: width + "px", height: height + "px",
-          borderRadius: getComputedStyle(previa).borderRadius },
+          borderRadius: getComputedStyle(origem).borderRadius },
         { top: "0px", left: "0px", width: "100%", height: "100%", borderRadius: "0px" }
       ], { ...opcoes, easing: "cubic-bezier(.65, 0, .18, 1)" });
       const transicao = foto.animate([
@@ -56,7 +58,7 @@
 
   for (const link of document.querySelectorAll("[data-cardapio]")) {
     link.addEventListener("pointerenter", antecipar, { once: true });
-    link.addEventListener("focus", antecipar, { once: true });
+    link.addEventListener("focusin", antecipar, { once: true });
     link.addEventListener("click", abrir);
   }
   window.addEventListener("pageshow", limpar);
