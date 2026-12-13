@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dalami Confeitaria e Cafeteria · Demonstração</title>
+  <link rel="stylesheet" href="estilo.css">
+  <script defer src="cardapio.js"></script>
+</head>
+<body>
+  <header>
+    <a class="marca" href="#inicio">Dalami<small>Confeitaria e Cafeteria</small></a>
+    <nav aria-label="Principal">
+      <a href="#cardapio">Cardápio</a>
+      <a href="https://www.instagram.com/dalamicafeteria/?hl=en" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+    </nav>
+    <span class="aviso">Demonstração</span>
+  </header>
+  <main>
+    <section id="inicio" aria-label="Destaques da casa">
+      <div>
+        <small>Destaque da casa</small>
+        <div id="detalhes" aria-live="polite"></div>
+        <div id="controles" role="group" aria-label="Escolher destaque"></div>
+      </div>
+      <img id="foto" src="torta-brigadeiro.jpeg" alt="Torta de brigadeiro" fetchpriority="high">
+    </section>
+    <section id="cardapio">
+      <small>Cardápio · Doces</small>
+      <h2>O que tem na vitrine</h2>
+      <p>Produtos e preços de exemplo para esta demonstração.</p>
+      <div id="vitrine"></div>
+    </section>
+  </main>
+  <footer><a href="../projeto-dalami.html">← Voltar ao portfólio</a> <span>Ingleses · Florianópolis, SC</span></footer>
+</body>
+</html>

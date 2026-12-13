@@ -207,20 +207,6 @@
     atualizar();
   }
 
-  /* ------------------------------------------------------------ barra fixada */
-
-  function observarBarraSuperior() {
-    var barra = document.querySelector(".top-bar");
-    if (!barra) return;
-
-    var atualizar = limitarPorQuadro(function () {
-      barra.classList.toggle("fixada", window.scrollY > 40);
-    });
-
-    window.addEventListener("scroll", atualizar, { passive: true });
-    atualizar();
-  }
-
   /* ------------------------------------------------------------ voltar ao topo */
 
   function montarAoTopo() {
@@ -328,7 +314,8 @@
   }
 
   function montarTransicao() {
-    if (!animar) return;
+    var galeria = document.getElementById("galeria-projetos");
+    var ripple = galeria && new Audio("assets/sons/ripple.wav");
 
     document.addEventListener("click", function (evento) {
       if (evento.defaultPrevented) return;
@@ -337,11 +324,28 @@
       var elo = evento.target.closest ? evento.target.closest("a") : null;
       if (!ehLinkInterno(elo)) return;
 
+      var som = elo.closest(".portfolio-nav")?.querySelector("[data-nav-sound]");
+      if (galeria?.contains(elo) && elo.hasAttribute("data-projeto")) {
+        som = ripple;
+        som.currentTime = 0;
+        som.play().catch(function () { /* A navegação continua sem áudio. */ });
+      }
+      if (!animar && !som) return;
+
       evento.preventDefault();
-      raiz.classList.add("exp-saindo");
+      if (animar) raiz.classList.add("exp-saindo");
+      // A saída e o áudio começam juntos. Limite a espera se o áudio travar.
+      var inicio = performance.now();
       window.setTimeout(function () {
-        window.location.href = elo.href;
-      }, DURACAO_SAIDA);
+        function navegar() {
+          window.clearTimeout(limite);
+          som?.removeEventListener("ended", navegar);
+          window.location.href = elo.href;
+        }
+        if (!som || som.paused || som.ended) return navegar();
+        var limite = window.setTimeout(navegar, Math.max(0, 1300 - (performance.now() - inicio)));
+        som.addEventListener("ended", navegar);
+      }, animar ? DURACAO_SAIDA : 0);
     });
   }
 
@@ -349,7 +353,6 @@
 
   function iniciar() {
     montarProgresso();
-    observarBarraSuperior();
     montarAoTopo();
 
     aplicarBrilho(document);

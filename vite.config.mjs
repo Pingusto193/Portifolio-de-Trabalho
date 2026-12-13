@@ -7,7 +7,10 @@ const copyPortfolioFiles = () => ({
   closeBundle() {
     const output = resolve('dist');
 
-    for (const file of ['index.html', 'projetos.html']) {
+    for (const file of [
+      'index.html', 'projetos.html', 'curriculo.html',
+      'projeto-caffe54.html', 'projeto-berola.html', 'projeto-dalami.html'
+    ]) {
       copyFileSync(resolve(file), resolve(output, file));
     }
 
@@ -17,7 +20,10 @@ const copyPortfolioFiles = () => ({
       'assets/imagens',
       'assets/js',
       'assets/videos',
-      'caffe54'
+      'assets/sons',
+      'caffe54',
+      'berola',
+      'dalami'
     ]) {
       cpSync(resolve(directory), resolve(output, directory), { recursive: true });
     }

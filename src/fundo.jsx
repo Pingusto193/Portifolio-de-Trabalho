@@ -5,6 +5,37 @@ import RotatingText from './RotatingText';
 import { useReducedMotion } from 'motion/react';
 import TechText from './TechText';
 import Magnet from './Magnet';
+import PortfolioNav from './PortfolioNav';
+import Tecnologias from './Tecnologias';
+import AccordionGallery from './AccordionGallery';
+
+const gallery = document.getElementById('galeria-projetos');
+if (gallery) {
+  const items = Array.from(gallery.querySelectorAll('a'), link => ({
+    id: link.dataset.projeto,
+    label: link.textContent.trim(),
+    image: link.querySelector('img').getAttribute('src'),
+    link: link.getAttribute('href')
+  }));
+  const selected = items.findIndex(item => item.id === location.hash.slice(1));
+  createRoot(gallery).render(createElement(AccordionGallery, {
+    items,
+    defaultIndex: Math.max(0, selected)
+  }));
+}
+
+const tecnologias = document.getElementById('tecnologias');
+if (tecnologias) createRoot(tecnologias).render(createElement(Tecnologias));
+
+const header = document.querySelector('.top-bar');
+if (header) {
+  // Os links do HTML também funcionam sem JavaScript.
+  const items = Array.from(header.querySelectorAll('a:not([aria-current])'), link => ({
+    href: link.getAttribute('href'),
+    label: link.textContent
+  }));
+  createRoot(header).render(createElement(PortfolioNav, { items }));
+}
 
 const container = document.getElementById('fundo-ondas');
 if (container) {
@@ -48,11 +79,11 @@ if (foco) createRoot(foco).render(createElement(FocoRotativo));
 document.querySelectorAll('[data-tech-text]').forEach(container => {
   const text = container.dataset.techText || container.textContent.trim();
   container.textContent = '';
-    const isProjectTitle = text === 'Caffè 54';
+  const isProjectTitle = container.closest('.portfolio__heading');
   createRoot(container).render(createElement(TechText, {
     text,
     fontWeight: 700,
-      fontSize: isProjectTitle ? 88 : 72,
+    fontSize: isProjectTitle ? 88 : 72,
     align: 'left',
     color: 'currentColor',
     accentColor: '#ffffff',
@@ -63,7 +94,7 @@ document.querySelectorAll('[data-tech-text]').forEach(container => {
     intro: 'type',
     introDuration: 1.2,
     clickKick: true,
-      bounce: isProjectTitle ? 0.72 : 0.4,
+    bounce: isProjectTitle ? 0.72 : 0.4,
     guides: false,
     reach: 180,
     softness: 0.85,
@@ -88,7 +119,7 @@ document.querySelectorAll('[data-magnet-link]').forEach(slot => {
   createRoot(slot).render(createElement(Magnet, {
     padding: 90,
     magnetStrength: 2,
-    maxOffset: 24,
+    maxOffset: 7,
     tilt: 2,
     scale: 1.03,
     wrapperClassName: 'magnet-link-wrapper'

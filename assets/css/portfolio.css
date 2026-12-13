@@ -1,5 +1,24 @@
 /* Projetos */
 
+.page.pagina-projetos { gap: clamp(32px, 7vh, 88px); }
+.galeria [data-projeto="caffe54"] { --ag-focus: 90%; }
+.galeria [data-projeto="berola"] { --ag-focus: 18%; }
+.galeria [data-projeto="dalami"] { --ag-focus: 89%; }
+.galeria .section__header { margin-bottom: clamp(24px, 4vh, 44px); }
+#galeria-projetos > a { display: inline-grid; width: 32%; color: white; }
+#galeria-projetos > a img { width: 100%; border-radius: 14px; }
+.voltar-projetos {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding-block: 10px;
+  color: var(--acento);
+  font-weight: 700;
+  text-decoration: none;
+}
+.voltar-projetos:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: 4px; }
+.projeto-detalhe .section_portfolio { padding-top: 18px; }
+
 .projeto__apresentacao {
   display: grid;
   gap: 14px;
@@ -10,9 +29,20 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 14px;
+  gap: 24px;
   align-self: start;
   margin-top: 12px;
+}
+
+.projeto__instagram {
+  color: #fff;
+  font-weight: 700;
+  text-decoration-color: #ffffff80;
+  text-underline-offset: .2em;
+}
+
+.projeto__instagram:is(:hover, :focus-visible) {
+  text-decoration-color: currentColor;
 }
 
 .magnet-link-wrapper {
@@ -26,6 +56,7 @@
 
 .section_portfolio {
   display: grid;
+  scroll-margin-top: 84px;
   gap: clamp(28px, 4vw, 48px);
   padding-top: 40px;
 }
@@ -210,7 +241,6 @@
 }
 
 @media screen and (min-width: 961px) and (max-width: 1100px) {
-  .projeto__links { gap: 10px; }
   .projeto__links .botao { padding-inline: 14px; font-size: 14px; }
 }
 

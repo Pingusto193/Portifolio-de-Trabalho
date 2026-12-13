@@ -71,44 +71,21 @@ body {
 }
 
 .top-bar {
-  position: sticky;
-  top: 16px;
+  position: relative;
   z-index: 100;
-  background: rgba(10, 10, 10, 0.7);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  padding: 12px 24px;
-  border-radius: 12px;
-  border: 1px solid var(--border);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
-  align-self: center;
-  width: 100%;
-  transition: background-color 0.3s ease, box-shadow 0.3s ease;
-}
-
-.top-bar:hover {
-  background: rgba(20, 20, 20, 0.7);
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+  align-self: flex-end;
+  min-height: 44px;
 }
 
 .Nav_Menu ul {
-  list-style: none;
   display: flex;
-  gap: 40px;
   flex-wrap: wrap;
   justify-content: center;
+  gap: 12px;
+  list-style: none;
 }
 
-.Nav_Menu a {
-  background-color: transparent;
-  color: #fff;
-  padding: 8px 16px;
-  border-radius: 6px;
-  text-decoration: none;
-  display: inline-block;
-  transition: transform 0.3s ease, background-color 0.3s ease, color 0.3s ease;
-  transform-origin: center;
-}
+.Nav_Menu a { color: white; }
 
 .section {
   width: 100%;
@@ -526,7 +503,7 @@ body {
   margin: 0;
   font-family: "Cocogoose", "Manrope", "Segoe UI", sans-serif;
   font-size: clamp(36px, 6.2vw, 70px);
-  line-height: 1.02;
+  line-height: 1.12;
   letter-spacing: -1px;
   text-shadow: 0 12px 38px rgba(0, 0, 0, 0.6);
 }
@@ -567,16 +544,8 @@ body {
   min-width: 0;
 }
 .foco-rotativo .text-rotate-word { max-width: 100%; flex-wrap: wrap; }
-.foco-rotativo__palavra { overflow: hidden; padding-block: .15em; }
+.foco-rotativo__palavra { overflow: hidden; }
 @media (max-width: 380px) { .hero__papel { font-size: 14px; } }
-
-.hero__lead {
-  max-width: 56ch;
-  margin: 0;
-  color: rgba(255, 255, 255, 0.78);
-  font-size: 17px;
-  line-height: 1.72;
-}
 
 /* --- Botões -------------------------------------------------------------- */
 
@@ -824,4 +793,36 @@ body {
   .hero__titulo {
     font-size: 10vw;
   }
+}
+
+/* Página de currículo */
+.formacao {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 36%);
+  align-items: center;
+  gap: clamp(28px, 5vw, 72px);
+  padding: clamp(20px, 4vw, 52px);
+  line-height: 1.65;
+  color: #d6d6d6;
+  overflow-wrap: anywhere;
+}
+.formacao > div, .formacao figure, .formacao figure a {
+  display: grid;
+  gap: 14px;
+}
+.formacao h1 {
+  font-family: "Cocogoose", var(--fonte-ui);
+  color: white;
+  line-height: 1.14;
+  text-wrap: balance;
+}
+.formacao h1 { font-size: clamp(28px, 4vw, 52px); }
+.formacao a { color: white; text-underline-offset: 4px; }
+.formacao figure { margin: 0; text-align: center; gap: 6px; }
+.formacao figure a { display: block; }
+.formacao img { display: block; width: 100%; height: auto; border-radius: 8px; margin-bottom: 14px; }
+.formacao figcaption { font-size: 14px; color: #bbb; }
+@media (max-width: 760px) {
+  .formacao { grid-template-columns: minmax(0, 1fr); }
+  .formacao figure { max-width: 420px; justify-self: center; }
 }

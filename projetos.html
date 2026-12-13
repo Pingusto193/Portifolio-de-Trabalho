@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Explore a proposta de cardápio digital que desenvolvi para o Caffè 54 e veja o código do projeto no GitHub.">
+    <meta name="description" content="Conheça os projetos Caffè 54, Berola Lanches e Dalami Cafeteria, explore os cardápios e veja o código no GitHub.">
     <meta name="theme-color" content="#080808">
-    <title>Projetos · Caffè 54 — Cleyton Rodrigues Pedroza</title>
+    <title>Projetos — Cleyton Rodrigues Pedroza</title>
     <link rel="icon" type="image/png" href="assets/imagens/icone.png">
     <link rel="preload" href="assets/fontes/manrope.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/fontes/cocogoose.woff2" as="font" type="font/woff2" crossorigin>
@@ -15,86 +15,29 @@
     <script src="assets/js/efeitos.js"></script>
     <link rel="stylesheet" href="assets/fundo/fundo.css">
     <script src="assets/fundo/fundo.js" defer></script>
-    <script src="assets/js/projetos.js" defer></script>
-    <link rel="preconnect" href="https://caffe54-demo-cleyton.vercel.app">
 </head>
 <body>
     <div id="fundo-ondas" aria-hidden="true"></div>
 
-    <main class="page">
+    <main class="page pagina-projetos">
         <header class="top-bar">
-            <span class="marca">
-                <span class="marca__texto">Cleyton Rodrigues Pedroza<span>Portfólio</span></span>
-            </span>
             <nav class="Nav_Menu" aria-label="Navegação principal">
                 <ul>
                     <li><a href="index.html">Início</a></li>
                     <li><a href="projetos.html" aria-current="page">Projetos</a></li>
+                    <li><a href="curriculo.html">Currículo</a></li>
                 </ul>
             </nav>
         </header>
 
-        <section class="section_portfolio" aria-labelledby="caffe54">
-            <div class="portfolio__hero">
-                <div class="projeto__apresentacao">
-                    <p class="eyebrow" data-entrada="0">Projetos · Desenvolvimento full stack</p>
-                    <h1 class="portfolio__heading" id="caffe54" data-entrada="1"><span data-tech-text="Caffè 54">Caffè 54</span></h1>
-                    <p class="portfolio__lead" data-entrada="2">
-                        Propus ao Caffè 54 um cardápio digital para quem quer escolher
-                        o que pedir pelo celular. Cada prato reúne foto, ingredientes e preço
-                        na mesma tela.
-                    </p>
-                </div>
-                <a class="projeto__previa" data-cardapio data-entrada="2"
-                   href="https://caffe54-demo-cleyton.vercel.app/?via=portfolio"
-                   aria-label="Abrir a demonstração do cardápio do Caffè 54">
-                    <img src="assets/imagens/caffe54.webp" width="1240" height="930" fetchpriority="high"
-                         alt="Prévia do cardápio com o café da manhã em destaque, filtros e fotos dos pratos">
-                    <span class="projeto__ampliar" aria-hidden="true">
-                        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M14 4h6v6M20 4l-7 7M10 20H4v-6m0 6 7-7"/>
-                        </svg>
-                    </span>
-                </a>
-                <div class="projeto__links" data-entrada="3">
-                    <span data-magnet-link data-cardapio><a class="botao botao--primario" href="https://caffe54-demo-cleyton.vercel.app/?via=portfolio">
-                        Abrir cardápio <span class="botao__seta" aria-hidden="true">&#8594;</span>
-                    </a></span>
-                    <span data-magnet-link><a class="botao botao--fantasma" href="https://github.com/Pingusto193/Caffe-54" target="_blank" rel="noopener noreferrer">
-                        Ver no GitHub <span class="botao__seta" aria-hidden="true">&#8599;</span>
-                    </a></span>
-                </div>
+        <section class="galeria" aria-labelledby="titulo-projetos">
+            <div class="section__header" data-entrada="0">
+                <h1 id="titulo-projetos">Projetos</h1>
             </div>
-
-            <div class="portfolio__grid">
-                <article class="portfolio__item">
-                    <div class="portfolio__corpo">
-                        <h2 class="portfolio__titulo">Como funciona</h2>
-                        <p class="portfolio__texto">
-                            O cardápio abre com os destaques da casa. Você pode escolher uma categoria,
-                            como doces ou cafés gelados, e tocar na foto para ver o prato em detalhe.
-                        </p>
-                        <p class="portfolio__texto">
-                            Na versão completa, a equipe pode alterar preços, trocar fotos e escolher
-                            os destaques pelo painel. A demonstração pública mostra a experiência do cliente.
-                        </p>
-                    </div>
-                </article>
-                <article class="portfolio__item">
-                    <div class="portfolio__corpo">
-                        <h2 class="portfolio__titulo">Como desenvolvi</h2>
-                        <p class="portfolio__texto">
-                            Usei HTML, CSS e JavaScript. Para aproveitar as fotos verticais, coloquei
-                            o prato em uma moldura no computador. No celular, a mesma foto ocupa
-                            toda a largura da capa.
-                        </p>
-                        <p class="portfolio__texto">
-                            Na aplicação completa, desenvolvi a API com Node.js e Express e usei o Prisma
-                            para salvar os dados no PostgreSQL. A demonstração lê uma cópia do cardápio
-                            direto no navegador.
-                        </p>
-                    </div>
-                </article>
+            <div id="galeria-projetos" data-entrada="1">
+                <a href="projeto-caffe54.html" data-projeto="caffe54"><img src="assets/imagens/caffe54.webp" alt="">Caffè 54</a>
+                <a href="projeto-berola.html" data-projeto="berola"><img src="assets/imagens/berola.jpg" alt="">Berola Lanches</a>
+                <a href="projeto-dalami.html" data-projeto="dalami"><img src="assets/imagens/dalami.jpg" alt="">Dalami Cafeteria</a>
             </div>
         </section>
     </main>
