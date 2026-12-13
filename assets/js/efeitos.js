@@ -72,13 +72,14 @@
 
   function montarIntro() {
     var nome = "CLEYTON RODRIGUES PEDROZA";
-    var letras = nome
-      .split("")
-      .map(function (letra, i) {
-        var conteudo = letra === " " ? "&nbsp;" : letra;
-        return '<span style="--i:' + i + '">' + conteudo + "</span>";
-      })
-      .join("");
+    var indiceLetra = 0;
+    var letras = nome.split(" ").map(function (palavra) {
+      var caracteres = palavra.split("").map(function (letra) {
+        return '<span class="intro__letra" style="--i:' + indiceLetra++ + '">' + letra + "</span>";
+      }).join("");
+      indiceLetra++;
+      return '<span class="intro__palavra">' + caracteres + "</span>";
+    }).join(" ");
 
     var intro = criar("div", "intro");
     intro.id = "intro";

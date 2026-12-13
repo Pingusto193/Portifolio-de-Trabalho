@@ -103,6 +103,8 @@ html.exp-travado body {
 }
 
 .intro__conteudo {
+  width: 100%;
+  min-width: 0;
   position: relative;
   z-index: 1;
   display: grid;
@@ -124,6 +126,11 @@ html.exp-travado body {
 }
 
 .intro__nome {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .3em .5em;
+  max-width: 100%;
   margin: 0;
   font-family: "Cocogoose", "Manrope", "Segoe UI", sans-serif;
   font-size: clamp(20px, 4.4vw, 30px);
@@ -132,7 +139,11 @@ html.exp-travado body {
   color: #fff;
 }
 
-.intro__nome span {
+.intro__palavra {
+  white-space: nowrap;
+}
+
+.intro__nome .intro__letra {
   display: inline-block;
   opacity: 0;
   transform: translateY(16px);

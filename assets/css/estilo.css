@@ -551,9 +551,22 @@ body {
   font-weight: 600;
 }
 
-.hero__papel { display: flex; flex-wrap: wrap; align-items: center; gap: .3em .45em; }
-.hero__rotador { display: inline-flex; min-width: 0; max-width: 100%; }
-.foco-rotativo { max-width: 100%; }
+.hero__papel {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  column-gap: .45em;
+  width: 100%;
+}
+.hero__rotador { display: block; min-width: 0; max-width: 100%; }
+/* Sobrepõe a frase que sai e a que entra, sem criar uma segunda linha. */
+.foco-rotativo.text-rotate { display: grid; max-width: 100%; }
+.foco-rotativo > .text-rotate {
+  grid-area: 1 / 1;
+  align-content: start;
+  min-width: 0;
+}
+.foco-rotativo .text-rotate-word { max-width: 100%; flex-wrap: wrap; }
 .foco-rotativo__palavra { overflow: hidden; padding-block: .15em; }
 @media (max-width: 380px) { .hero__papel { font-size: 14px; } }
 
