@@ -4,6 +4,7 @@ import LineWaves from './LineWaves';
 import RotatingText from './RotatingText';
 import { useReducedMotion } from 'motion/react';
 import TechText from './TechText';
+import StrokeText from './StrokeText';
 import Magnet from './Magnet';
 import PortfolioNav from './PortfolioNav';
 import Tecnologias from './Tecnologias';
@@ -75,6 +76,22 @@ function FocoRotativo() {
 
 const foco = document.getElementById('foco-rotativo');
 if (foco) createRoot(foco).render(createElement(FocoRotativo));
+
+const titulos = document.querySelectorAll('.pagina-evolucao .capitulos .relato h2');
+if (titulos.length && 'IntersectionObserver' in window && 'ResizeObserver' in window) {
+  document.fonts.ready.then(() => {
+    titulos.forEach(titulo => {
+      createRoot(titulo).render(createElement(StrokeText, {
+        text: titulo.textContent.trim(),
+        strokeColor: '#6a6674',
+        strokeWidth: 1.1,
+        drawDuration: 0.92,
+        fillDelay: 0.08,
+        stagger: 0.026
+      }));
+    });
+  });
+}
 
 document.querySelectorAll('[data-tech-text]').forEach(container => {
   const text = container.dataset.techText || container.textContent.trim();

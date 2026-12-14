@@ -826,3 +826,40 @@ body {
   .formacao { grid-template-columns: minmax(0, 1fr); }
   .formacao figure { max-width: 420px; justify-self: center; }
 }
+
+/* O menu compartilhado agora tem três destinos além da página atual. */
+@media (max-width: 440px) {
+  #nav-links .pill-nav__item { padding-inline: clamp(7px, 2.5vw, 11px); }
+  #nav-links .pill-nav { font-size: clamp(12px, 3.5vw, 15px); }
+}
+
+.chamada-evolucao {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 32px 0;
+  color: #fff;
+  border-block: 1px solid var(--border);
+  text-decoration: none;
+  text-shadow: 0 2px 8px #000;
+}
+.chamada-evolucao .eyebrow { color: #ccc; letter-spacing: .15em; }
+.chamada-evolucao strong {
+  display: block;
+  margin-top: 10px;
+  font: 400 clamp(22px, 3vw, 36px)/1.2 "Cocogoose", var(--fonte-ui);
+}
+.chamada-evolucao svg {
+  flex: none;
+  width: clamp(44px, 5vw, 60px);
+  padding: 12px;
+  border: 1px solid #ffffff59;
+  border-radius: 50%;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  fill: none;
+  background: var(--card-bg);
+  transition: background .25s, color .25s;
+}
+.chamada-evolucao:is(:hover, :focus-visible) svg { color: #080808; background: #fff; }
