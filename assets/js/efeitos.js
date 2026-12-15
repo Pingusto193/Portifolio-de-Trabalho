@@ -7,6 +7,14 @@
   "use strict";
 
   var raiz = document.documentElement;
+  // Também cobre o botão Voltar em navegadores sem Navigation API.
+  window.addEventListener("pageshow", function () {
+    try {
+      for (const chave of Object.keys(sessionStorage)) {
+        if (/^demo-v1:(caffe54|berola|dalami):/.test(chave)) sessionStorage.removeItem(chave);
+      }
+    } catch { /* Armazenamento bloqueado pelo navegador. */ }
+  });
   var menosMovimento = window.matchMedia("(prefers-reduced-motion: reduce)");
   var CHAVE_INTRO = "portfolio:intro-vista";
   var DURACAO_INTRO = 2700;
@@ -90,7 +98,7 @@
       '<div class="intro__conteudo">' +
       '<span class="intro__risco" aria-hidden="true"></span>' +
       '<p class="intro__nome" aria-hidden="true">' + letras + "</p>" +
-      '<p class="intro__cargo">Portfólio · Desenvolvimento de Sistemas</p>' +
+      '<p class="intro__cargo">' + window.tr('Portfólio · Desenvolvimento de Sistemas') + '</p>' +
       '<div class="intro__barra"><span class="intro__barra-preenchimento"></span></div>' +
       "</div>";
 
@@ -212,7 +220,7 @@
   function montarAoTopo() {
     var botao = criar("button", "ao-topo", "&#8593;");
     botao.type = "button";
-    botao.setAttribute("aria-label", "Voltar ao topo");
+    botao.setAttribute("aria-label", window.tr("Voltar ao topo"));
     document.body.appendChild(botao);
 
     botao.addEventListener("click", function () {
@@ -325,8 +333,10 @@
       if (!ehLinkInterno(elo)) return;
 
       var som = elo.closest(".portfolio-nav")?.querySelector("[data-nav-sound]");
-      if (galeria?.contains(elo) && elo.hasAttribute("data-projeto")) {
-        som = ripple;
+      if (elo.matches(".chamada-evolucao") || (galeria?.contains(elo) && elo.hasAttribute("data-projeto"))) {
+        som = elo.matches(".chamada-evolucao")
+          ? document.querySelector("[data-nav-sound]") || new Audio("assets/sons/daylight.wav")
+          : ripple;
         som.currentTime = 0;
         som.play().catch(function () { /* A navegação continua sem áudio. */ });
       }

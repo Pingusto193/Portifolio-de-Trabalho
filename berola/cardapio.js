@@ -1,5 +1,4 @@
-// Versão estática do site público de Pingusto193/Berola-Ingleses (6ad51df).
-// Os produtos vêm dos dados de exemplo do projeto, sem acesso ao banco ou ao painel.
+import { carregarConteudo } from './api.js';
 const menuBtn = document.getElementById('menu-btn');
 const nav = document.getElementById('nav');
 menuBtn.addEventListener('click', () => {
@@ -125,115 +124,56 @@ function montarCardapio(categorias) {
 }
 
 
-const categorias = [
-  {
-    "nome": "Cafés",
-    "descricao": "Do espresso ao coado, sempre na hora.",
-    "id": "1",
-    "produtos": [
-      {
-        "nome": "Cappuccino",
-        "descricao": "Espresso, leite vaporizado e canela.",
-        "precoCentavos": 1890,
-        "disponivel": true,
-        "destaque": true
-      },
-      {
-        "nome": "Espresso",
-        "descricao": "Curto, intenso, do jeito certo.",
-        "precoCentavos": 900,
-        "disponivel": true,
-        "destaque": false
-      },
-      {
-        "nome": "Latte",
-        "descricao": "Mais leite, menos amargor.",
-        "precoCentavos": 1690,
-        "disponivel": true,
-        "destaque": false
-      },
-      {
-        "nome": "Mocha",
-        "descricao": "Café com chocolate meio amargo.",
-        "precoCentavos": 2090,
-        "disponivel": true,
-        "destaque": false
-      }
-    ]
-  },
-  {
-    "nome": "Doces",
-    "descricao": "Feitos aqui, todo dia.",
-    "id": "2",
-    "produtos": [
-      {
-        "nome": "Cheesecake",
-        "descricao": "Com calda de frutas vermelhas.",
-        "precoCentavos": 2400,
-        "disponivel": true,
-        "destaque": true
-      },
-      {
-        "nome": "Brownie",
-        "descricao": "Denso, com nozes.",
-        "precoCentavos": 1600,
-        "disponivel": true,
-        "destaque": false
-      },
-      {
-        "nome": "Cookie",
-        "descricao": "Gotas de chocolate, macio no meio.",
-        "precoCentavos": 1200,
-        "disponivel": false,
-        "destaque": false
-      }
-    ]
-  },
-  {
-    "nome": "Sucos",
-    "descricao": "Fruta de verdade, sem xarope.",
-    "id": "3",
-    "produtos": [
-      {
-        "nome": "Suco de Laranja",
-        "descricao": "Espremido na hora.",
-        "precoCentavos": 1400,
-        "disponivel": true,
-        "destaque": false
-      },
-      {
-        "nome": "Limonada Suíça",
-        "descricao": "Gelada, com leite condensado.",
-        "precoCentavos": 1600,
-        "disponivel": true,
-        "destaque": false
-      }
-    ]
-  },
-  {
-    "nome": "Breakfast",
-    "descricao": "Pra começar o dia com calma.",
-    "id": "4",
-    "produtos": [
-      {
-        "nome": "Tostex Misto",
-        "descricao": "Pão na chapa, queijo e presunto.",
-        "precoCentavos": 1900,
-        "disponivel": true,
-        "destaque": false
-      },
-      {
-        "nome": "Ovos Mexidos",
-        "descricao": "Com torrada e manteiga.",
-        "precoCentavos": 2200,
-        "disponivel": true,
-        "destaque": true
-      }
-    ]
-  }
-];
+const estado = carregarConteudo();
+const categorias = estado.categorias.filter(c => c.ativo).map(c => ({
+  ...c, produtos: estado.produtos.filter(p => p.ativo && p.categoriaId === c.id)
+}));
 const inicio = document.getElementById('inicio');
-const destaques = categorias.flatMap(c => c.produtos).filter(p => p.destaque);
-montarCarrosselHero(destaques, inicio);
+const destaques = categorias.flatMap(c => c.produtos).filter(p => p.destaque && p.disponivel);
+montarCarrosselHero([...estado['hero-imagens'].filter(d => d.ativo), ...destaques], inicio);
 montarCardapio(categorias);
 inicio.classList.remove('hero--carregando');
+
+const { hero, config, visite, restaurante } = estado;
+const textos = {
+  'hero-headline': hero.headline, 'hero-subtitulo': hero.subtitulo,
+  'cardapio-titulo': config.tituloCardapio, 'cardapio-subtitulo': config.subtituloCardapio,
+  'destaques-titulo': config.tituloDestaques, 'destaques-subtitulo': config.subtituloDestaques,
+  'visite-titulo': visite.titulo, 'visite-texto': visite.texto
+};
+for (const [id,texto] of Object.entries(textos)) document.getElementById(id).textContent = texto;
+
+function bloco(alvo, texto, link, classe = '') {
+  const el = document.createElement(link ? 'a' : 'p');
+  if (link && /^(https?:\/\/|mailto:|tel:)/i.test(link)) {
+    el.href = link;
+    el.rel = 'noopener noreferrer';
+    el.target = '_blank';
+  }
+  el.className = classe;
+  el.textContent = texto;
+  alvo.append(el);
+}
+const infos = document.querySelector('.visite__texto');
+if (restaurante.sobre) bloco(infos, restaurante.sobre);
+if (restaurante.endereco) bloco(infos, restaurante.endereco, restaurante.mapaUrl);
+if (visite.imagens.some(i => i.imagemUrl)) {
+  document.querySelector('.visite .foto-exemplo').remove();
+  for (const img of visite.imagens) if (img.imagemUrl) document.querySelector('.visite').insertAdjacentHTML('beforeend',midia(img.imagemUrl, '', 'ratio-16-9'));
+}
+for (const d of estado.destaques) {
+  const alvo = document.querySelector('#diferenciais .container');
+  if (d.imagemUrl) alvo.insertAdjacentHTML('beforeend',midia(d.imagemUrl,'','ratio-16-9'));
+  bloco(alvo, [d.titulo,d.texto].filter(Boolean).join(' · '));
+}
+const contatos = document.querySelector('.rodape__grid');
+contatos.replaceChildren();
+if (restaurante.nome !== 'Berola Ingleses') bloco(contatos,restaurante.nome);
+for (const c of estado.contatos.filter(c => c.ativo)) {
+  bloco(contatos,c.valor,c.link,'contato-item');
+  if (c.tipo === 'instagram') contatos.lastChild.insertAdjacentHTML('afterbegin','<svg width="24" height="24" aria-hidden="true"><use href="#i-instagram"></use></svg>');
+}
+for (const h of estado.horarios) {
+  const dia = ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'][h.diaSemana];
+  bloco(contatos, dia + ' · ' + (h.aberto ? h.abreEm + ' – ' + h.fechaEm : 'Fechado'));
+}

@@ -59,7 +59,7 @@ if (container) {
 function FocoRotativo() {
   const reduzirMovimento = useReducedMotion();
   return createElement(RotatingText, {
-    texts: ['Desenvolvimento de Sistemas', 'Programação Web', 'Internet das Coisas'],
+    texts: ['Desenvolvimento de Sistemas', 'Programação Web', 'Internet das Coisas'].map(window.tr),
     effect: 'blur',
     direction: 'down',
     highlight: false,

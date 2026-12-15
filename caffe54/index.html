@@ -72,8 +72,10 @@
   <div class="area cabecalho-conteudo">
     <a href="#topo" class="marca">
       <span class="marca-nome" data-nome-cafe>Caffè 54</span>
+      <small>Demonstração</small>
     </a>
-    <a class="demo" href="#cardapio">Demonstração <span aria-hidden="true">↓</span></a>
+    <a class="demo atalho-cardapio" href="#cardapio">Demonstração <span aria-hidden="true">↓</span></a>
+    <button type="button" class="demo" id="gatilho-admin" aria-haspopup="dialog">Painel administrativo</button>
   </div>
 </header>
 
@@ -118,6 +120,30 @@
     </div>
   </section>
 
+  <section class="area sobre-casa" id="sobre" aria-label="Sobre a casa" hidden>
+    <p class="secao-rotulo">A casa</p>
+    <p class="sobre-casa-texto" data-sobre></p>
+  </section>
+
+  <!-- ============ VISITE / LOCALIZAÇÃO / HORÁRIO ============ -->
+  <section class="visite" id="visite" aria-label="Localização e horário" hidden>
+    <div class="area visite-linha">
+      <div class="visite-dado" data-dado="endereco" hidden>
+        <span class="visite-rotulo">Onde nos encontrar</span>
+        <p class="visite-valor" data-endereco></p>
+        <a class="visite-mapa-link" data-mapa-link href="#" target="_blank" rel="noopener">
+          Ver no mapa
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+        </a>
+      </div>
+      <div class="visite-dado" data-dado="horario" hidden>
+        <span class="visite-rotulo">Horário</span>
+        <p class="visite-valor" data-horario></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ INTRO DO CARDÁPIO ============ -->
   <!-- ============ INTRO DO CARDÁPIO ============ -->
   <div class="area secao-intro" data-entrada style="--atraso: 560ms">
     <p class="secao-rotulo">O cardápio</p>
@@ -139,7 +165,37 @@
 
 </main>
 
-<footer>Proposta de Cleyton Rodrigues Pedroza para o Caffè 54. Demonstração independente, com preços ilustrativos e sem pedidos.</footer>
+<footer class="rodape">
+  <div class="area rodape-conteudo">
+    <div class="rodape-bloco rodape-bloco-marca">
+      <p class="rodape-marca" data-nome-cafe>Caffè 54</p>
+      <p class="rodape-texto" data-horario></p>
+    </div>
+
+    <div class="rodape-bloco" data-bloco="endereco">
+      <p class="rodape-rotulo">Onde estamos</p>
+      <p class="rodape-texto" data-endereco></p>
+    </div>
+
+    <div class="rodape-bloco" data-bloco="contato">
+      <p class="rodape-rotulo">Contato</p>
+      <p class="rodape-texto">
+        <a data-telefone href="#"></a><br>
+        <a data-email href="#"></a>
+      </p>
+    </div>
+
+    <div class="rodape-bloco" data-bloco="links" hidden>
+      <p class="rodape-rotulo">Siga a casa</p>
+      <ul class="rodape-links" id="rodape-links"></ul>
+    </div>
+  </div>
+
+  <div class="area rodape-base">
+    <p class="rodape-copyright">© <span data-ano>2026</span> <span data-nome-cafe>Caffè 54</span></p>
+  </div>
+  <div class="area">Proposta de Cleyton Rodrigues Pedroza para o Caffè 54. Demonstração independente, com preços ilustrativos e sem pedidos.</div>
+</footer>
 
 <!-- ============ FOTO AMPLIADA ============ -->
 <dialog class="lupa" id="lupa" aria-labelledby="lupa-nome">
@@ -161,6 +217,218 @@
   </div>
 </dialog>
 
-<script src="app.js"></script>
+<aside class="admin" id="admin" role="dialog" aria-modal="true" aria-labelledby="admin-titulo" hidden>
+
+  <div class="admin-cabecalho">
+    <div><h2 class="admin-titulo" id="admin-titulo">Painel administrativo</h2><small data-demo></small></div>
+    <button class="demo" data-restaurar>Restaurar dados</button>
+    <button type="button" class="fechar" id="admin-fechar" aria-label="Voltar ao cardápio" title="Voltar ao cardápio">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+
+  <!-- dashboard -->
+  <div id="dashboard" class="admin-dashboard">
+
+    <nav class="admin-nav" id="admin-nav" aria-label="Seções do painel">
+      <button type="button" class="admin-nav-item" data-secao="cardapio">Cardápio</button>
+      <button type="button" class="admin-nav-item" data-secao="categorias">Categorias</button>
+      <button type="button" class="admin-nav-item" data-secao="destaques">Destaques</button>
+      <button type="button" class="admin-nav-item" data-secao="estabelecimento">Estabelecimento</button>
+      <button type="button" class="admin-nav-item" data-secao="localizacao">Localização</button>
+      <button type="button" class="admin-nav-item" data-secao="horarios">Horários</button>
+    </nav>
+
+    <div class="admin-conteudo">
+
+      <!-- ---------- CARDÁPIO ---------- -->
+      <section class="painel-secao" data-secao="cardapio" hidden>
+        <h3 class="secao-titulo">Cardápio</h3>
+
+        <div class="bloco">
+          <h4 class="bloco-titulo">Adicionar item</h4>
+          <p class="bloco-texto">Preencha os campos e clique em "Criar item". Ele aparece no site na hora.</p>
+          <form id="formulario-criar" novalidate>
+            <label class="campo">
+              <span>Nome <em>*</em></span>
+              <input type="text" name="nome" required>
+            </label>
+            <label class="campo">
+              <span>Descrição <em>*</em></span>
+              <textarea name="descricao" rows="3" required></textarea>
+              <small class="dica">O texto que aparece embaixo do nome no card.</small>
+            </label>
+            <div class="dupla">
+              <label class="campo">
+                <span>Preço (R$) <em>*</em></span>
+                <input type="number" name="preco" step="0.01" min="0" required>
+              </label>
+              <label class="campo">
+                <span>Categoria <em>*</em></span>
+                <select name="categoriaId" class="seletor-categoria" required></select>
+              </label>
+            </div>
+            <div class="campo-imagem">
+              <span class="campo-rotulo-solo">Foto do item</span>
+              <input type="hidden" name="imagem">
+              <figure class="previa" data-previa hidden><img alt=""></figure>
+              <div class="envio">
+                <label class="botao botao-contorno botao-pequeno rotulo-arquivo">
+                  Tirar foto ou enviar imagem
+                  <input type="file" data-upload accept="image/*" hidden>
+                </label>
+                <button type="button" class="mini-acao" data-remover-foto hidden>Remover</button>
+              </div>
+              <span class="envio-aviso" data-envio-aviso></span>
+            </div>
+            <label class="marcador">
+              <input type="checkbox" name="destaque">
+              <span>Marcar como destaque <small>(gira no carrossel da capa)</small></span>
+            </label>
+            <label class="marcador">
+              <input type="checkbox" name="ativo" checked>
+              <span>Ativo <small>(desmarque para esconder do site sem apagar)</small></span>
+            </label>
+            <button type="submit" class="botao botao-ouro botao-largo">Criar item</button>
+          </form>
+        </div>
+
+        <div class="bloco">
+          <div class="sessao-topo">
+            <h4 class="bloco-titulo">Itens do cardápio</h4>
+            <span class="contagem" id="contagem"></span>
+          </div>
+          <input type="search" id="busca" class="busca" placeholder="Buscar por nome ou categoria">
+          <ul class="lista" id="lista"></ul>
+          <p class="lista-vazia" id="lista-vazia" hidden>Nenhum item encontrado.</p>
+        </div>
+      </section>
+
+      <!-- ---------- CATEGORIAS ---------- -->
+      <section class="painel-secao" data-secao="categorias" hidden>
+        <h3 class="secao-titulo">Categorias</h3>
+        <p class="bloco-texto">
+          A ordem desta lista é a ordem em que os blocos aparecem no cardápio do site.
+          Use as setas para reordenar. Uma categoria só pode ser excluída quando não
+          tiver itens.
+        </p>
+        <form id="formulario-categoria" class="linha-add" novalidate>
+          <input type="text" name="nome" placeholder="Nova categoria" maxlength="40" required>
+          <button type="submit" class="botao botao-ouro botao-pequeno">Adicionar</button>
+        </form>
+        <ul class="lista-categorias" id="lista-categorias"></ul>
+      </section>
+
+      <!-- ---------- DESTAQUES ---------- -->
+      <section class="painel-secao" data-secao="destaques" hidden>
+        <h3 class="secao-titulo">Destaques</h3>
+        <p class="bloco-texto">
+          Os itens marcados aqui giram no carrossel da capa do site. O ideal é marcar
+          de 3 a 7 itens com boas fotos. Sem nenhum marcado, a capa usa a foto padrão.
+        </p>
+        <ul class="lista-destaques" id="lista-destaques"></ul>
+      </section>
+
+      <!-- ---------- ESTABELECIMENTO ---------- -->
+      <section class="painel-secao" data-secao="estabelecimento" hidden>
+        <h3 class="secao-titulo">Informações do estabelecimento</h3>
+        <form id="formulario-info" novalidate>
+          <label class="campo">
+            <span>Apresentação do estabelecimento</span>
+            <textarea name="sobre" rows="7" maxlength="800"></textarea>
+            <small class="dica">
+              Um texto sobre a casa — história, proposta, tipos de produto, o ambiente,
+              os diferenciais. É a primeira coisa que a pessoa lê depois da capa do site.
+              Em branco, essa parte não aparece.
+            </small>
+          </label>
+
+          <hr class="divisor">
+
+          <label class="campo">
+            <span>Frase de abertura do cardápio</span>
+            <textarea name="introCardapio" rows="3" maxlength="240"></textarea>
+            <small class="dica">
+              Uma linha curta que aparece logo acima do cardápio, embaixo do título
+              "O cardápio". Ex.: o tipo de comida que a casa serve. Em branco, não aparece.
+            </small>
+          </label>
+
+          <hr class="divisor">
+
+          <div class="campo">
+            <span class="campo-rotulo-solo">Redes e links</span>
+            <small class="dica">
+              Instagram, WhatsApp, Facebook, TikTok, o site da casa — o que você quiser.
+              Aparecem no rodapé do site, nesta ordem. Sem nenhum, o bloco não aparece.
+            </small>
+            <ul class="links-lista" id="links-lista"></ul>
+            <button type="button" class="botao botao-contorno botao-pequeno" id="link-adicionar">
+              + Adicionar link
+            </button>
+          </div>
+
+          <hr class="divisor">
+
+          <div class="dupla">
+            <label class="campo">
+              <span>Telefone</span>
+              <input type="text" name="telefone" placeholder="48 3200-0000">
+            </label>
+            <label class="campo">
+              <span>E-mail de contato</span>
+              <input type="email" name="email" placeholder="contato@caffe54.com">
+            </label>
+          </div>
+          <small class="dica">
+            Telefone e e-mail aparecem no rodapé. Use contatos fictícios nesta demonstração.
+          </small>
+          <button type="submit" class="botao botao-ouro botao-largo">Salvar</button>
+        </form>
+      </section>
+
+      <!-- ---------- LOCALIZAÇÃO ---------- -->
+      <section class="painel-secao" data-secao="localizacao" hidden>
+        <h3 class="secao-titulo">Localização</h3>
+        <form id="formulario-local" novalidate>
+          <label class="campo">
+            <span>Endereço completo</span>
+            <textarea name="endereco" rows="2" placeholder="Rua Exemplo, 123 — Centro, Florianópolis - SC"></textarea>
+            <small class="dica">
+              Use um endereço fictício para testar o link do mapa na seção de localização.
+            </small>
+          </label>
+          <button type="submit" class="botao botao-ouro botao-largo">Salvar endereço</button>
+        </form>
+        <p class="local-previa" id="local-previa" hidden></p>
+      </section>
+
+      <!-- ---------- HORÁRIOS ---------- -->
+      <section class="painel-secao" data-secao="horarios" hidden>
+        <h3 class="secao-titulo">Horário de atendimento</h3>
+        <p class="bloco-texto">
+          Ajuste a hora de abrir e fechar de cada dia. Marque "Fechado" nos dias que
+          não abre. No site, dias seguidos com o mesmo horário aparecem juntos
+          (ex.: "Seg a Sex: 08:00–18:00").
+        </p>
+        <form id="formulario-horarios" novalidate>
+          <div class="horarios-grade" id="horarios-grade"></div>
+          <button type="button" class="botao botao-contorno botao-pequeno" id="horarios-replicar">
+            Repetir segunda-feira nos outros dias
+          </button>
+          <button type="submit" class="botao botao-ouro botao-largo">Salvar horários</button>
+        </form>
+      </section>
+
+
+    </div>
+  </div>
+</aside>
+
+<datalist id="imagens-disponiveis"></datalist>
+
+<div class="notificacoes" id="notificacoes" aria-live="polite"></div>
+
+<script type="module" src="app.js"></script>
 </body>
 </html>

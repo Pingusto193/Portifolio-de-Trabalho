@@ -5,6 +5,8 @@
     "node": "^20.19.0 || >=22.12.0"
   },
   "scripts": {
+    "dev": "node servidor/local.mjs",
+    "test": "node --test servidor/testes.mjs",
     "build": "vite build",
     "watch": "vite build --watch"
   },

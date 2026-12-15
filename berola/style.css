@@ -642,3 +642,14 @@ img { max-width: 100%; display: block; }
 }
 
 .rodape__base a {color: inherit;}
+
+#painel-header {display:inline-flex;white-space:nowrap;line-height:1.25}
+#cta-header {line-height:1.25}
+@media(max-width:1050px){#cta-header {display:none}}
+@media(max-width:900px){#painel-header {background:var(--amarelo);color:var(--marinho);border-color:transparent}}
+.prod h4,.prod p,.contato-item,.hero__conteudo {overflow-wrap:anywhere}
+@media(max-width:900px) {
+  .header__interno {gap:8px}
+  .header__logo {width:clamp(72px,22vw,132px)}
+  #painel-header {padding:10px 12px; font-size:clamp(11px,2.9vw,14px)}
+}

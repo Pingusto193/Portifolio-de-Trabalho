@@ -23,7 +23,7 @@ export default function Tecnologias() {
   const reduced = useReducedMotion();
   return (
     <>
-      <h3 className="eyebrow tecnologias__topo">Tecnologias que uso</h3>
+      <h3 className="eyebrow tecnologias__topo">{window.tr("Tecnologias que uso")}</h3>
       {reduced ? (
         <ul className="tecnologias__lista">
           {logos.map(({ src, title, href }) => (
@@ -37,7 +37,7 @@ export default function Tecnologias() {
       ) : (
         <LogoLoop logos={logos} speed={48} hoverSpeed={0} gap={58}
           logoHeight={40} labels="below" scaleOnHover fadeOutWidth={0.06}
-          ariaLabel="Tecnologias que uso" />
+          ariaLabel={window.tr("Tecnologias que uso")} />
       )}
     </>
   );

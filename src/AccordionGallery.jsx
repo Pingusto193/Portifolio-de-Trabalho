@@ -20,7 +20,7 @@ export default function AccordionGallery({
   }
 
   return (
-    <nav className="accordion-gallery" aria-label="Detalhes dos projetos"
+    <nav className="accordion-gallery" aria-label={window.tr("Detalhes dos projetos")}
       style={{
         '--ag-duration': duration + 's',
         '--ag-gap': gap + 'px',

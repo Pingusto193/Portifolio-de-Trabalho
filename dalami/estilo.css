@@ -66,3 +66,10 @@ article strong { margin: auto 18px 20px; font-size: 1.3rem; }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
 }
+
+[hidden] {display:none!important}
+.aviso {border:0; display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap}
+.aviso a {padding:10px 16px;border-radius:32px;background:var(--oliva);color:white}
+#vitrine > h2,#vitrine > p {grid-column:1/-1}
+article small {margin:0 18px 12px}
+#inicio,#cardapio {overflow-wrap:anywhere}

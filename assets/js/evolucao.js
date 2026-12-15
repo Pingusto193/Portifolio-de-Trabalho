@@ -6,8 +6,8 @@
   const palco = document.querySelector('.palco');
   const modelo = document.querySelector('#janela').content.firstElementChild;
   const galeria = [];
-  const meses = new Intl.DateTimeFormat('pt-BR', { month: 'short', timeZone: 'UTC' });
-  const dataCompleta = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'long', timeZone: 'UTC' });
+  const meses = new Intl.DateTimeFormat(document.documentElement.lang, { month: 'short', timeZone: 'UTC' });
+  const dataCompleta = new Intl.DateTimeFormat(document.documentElement.lang, { dateStyle: 'long', timeZone: 'UTC' });
 
   function formatarData(data) {
     return data.length === 4 ? data : dataCompleta.format(new Date(data));
@@ -58,7 +58,7 @@
     const janela = modelo.cloneNode(true);
     const botao = janela.querySelector('.barra');
     botao.querySelector('span').textContent = formatarData(tela.data);
-    botao.setAttribute('aria-label', 'Ampliar captura de ' + tela.titulo);
+    botao.setAttribute('aria-label', window.tr('Ampliar captura de') + ' ' + tela.titulo);
     botao.addEventListener('click', () => abrirImagem(tela, botao));
     video.replaceWith(janela);
     janela.append(video);
@@ -105,6 +105,7 @@
 
   function acompanhar() {
     quadro = null;
+    document.body.classList.toggle("em-etapas", datas.getBoundingClientRect().top < 74);
     const leitura = window.scrollY + (window.innerHeight + datas.offsetHeight) / 2;
     let posicao = 0;
     for (let i = 1; i < centros.length; i++) {

@@ -84,3 +84,17 @@
 @media (max-width: 360px) {
   #nav-links .pill-nav__item { padding-inline: 10px; }
 }
+
+.idiomas {
+  display:flex; align-items:center; padding:0 6px; pointer-events:auto;
+  background:var(--card-bg); backdrop-filter:var(--glass-blur);
+  border:1px solid var(--border); border-radius:999px; color:#949494;
+  font:600 12px var(--fonte-ui); white-space:nowrap;
+}
+.idiomas button {font:inherit;color:#bababa;padding:11px 8px;cursor:pointer;background:none;border:0}
+.idiomas button[aria-pressed=true],.idiomas button:hover {color:white}
+.idiomas button[aria-pressed=true] {font-weight:800}
+@media(max-width:740px){
+  #nav-links {position:absolute;right:0;top:calc(100% + 9px);max-width:calc(100vw - 24px)}
+  #nav-links .pill-nav__item {padding-inline:clamp(8px,3.5vw,16px);font-size:clamp(12px,3.6vw,15px)}
+}

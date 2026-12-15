@@ -1,234 +1,7 @@
-"use strict";
-
-// Versão pública de demonstração. O cardápio é uma cópia local dos dados do projeto.
-const CONFIG = { pastaImagens: "imagens/" };
-const dados = [
-  {
-    "nome": "Colazione del Mattino",
-    "categoria": "Breakfast",
-    "preco": 46,
-    "descricao": "Café da manhã completo com ovos fritos, bacon, creme de abacate, toast e manteiga da casa, servido em uma composição clássica de brunch.",
-    "imagem": "breakfast_colazione-del-mattino.webp",
-    "destaque": true
-  },
-  {
-    "nome": "Uova in Purgatorio Spinaci",
-    "categoria": "Breakfast",
-    "preco": 54,
-    "descricao": "Ovos pochés servidos sobre creme de espinafre e finalizados com ervas frescas, em uma proposta leve e elegante.",
-    "imagem": "breakfast_uova-in-purgatorio-spinaci.webp",
-    "destaque": false
-  },
-  {
-    "nome": "Uova in Purgatorio",
-    "categoria": "Breakfast",
-    "preco": 50,
-    "descricao": "Ovos pochés em molho de tomate da casa, com mozzarella e pesto, combinando sabores italianos em um prato acolhedor.",
-    "imagem": "breakfast_uova-in-purgatorio.webp",
-    "destaque": false
-  },
-  {
-    "nome": "Classico",
-    "categoria": "Breakfast",
-    "preco": 36,
-    "descricao": "Ovos mexidos acompanhados de toast, apresentados de forma simples e tradicional para um café da manhã direto e saboroso.",
-    "imagem": "breakfast_classico.webp",
-    "destaque": false
-  },
-  {
-    "nome": "Waffle Salmone",
-    "categoria": "Breakfast",
-    "preco": 59,
-    "descricao": "Waffle servido com salmão defumado, abacate e sour cream, equilibrando crocância, cremosidade e frescor.",
-    "imagem": "breakfast_waffle-salmone.webp",
-    "destaque": true
-  },
-  {
-    "nome": "Panini Misto",
-    "categoria": "Sanduíches",
-    "preco": 32,
-    "descricao": "Sanduíche quente em pão de fermentação natural, com presunto artesanal, queijo e manteiga da casa.",
-    "imagem": "sandwiches_panini-misto.webp",
-    "destaque": false
-  },
-  {
-    "nome": "Croissant Sanduíche Parma",
-    "categoria": "Sanduíches",
-    "preco": 48,
-    "descricao": "Croissant recheado com tomate assado, maionese da casa, mussarela de búfala, agrião e presunto Parma.",
-    "imagem": "sandwiches_croissant-sanduiche-parma.webp",
-    "destaque": true
-  },
-  {
-    "nome": "Croissant Sanduíche Caprese",
-    "categoria": "Sanduíches",
-    "preco": 44,
-    "descricao": "Croissant recheado com queijo Brie, tomates assados e pesto, inspirado na combinação clássica de sabores italianos.",
-    "imagem": "sandwiches_croissant-sanduiche-caprese.webp",
-    "destaque": false
-  },
-  {
-    "nome": "Waffle del Mattino",
-    "categoria": "Breakfast",
-    "preco": 36,
-    "descricao": "Waffle acompanhado de ovos fritos, bacon e molho especial da casa, pensado como uma opção completa de brunch.",
-    "imagem": "breakfast_waffle-del-mattino.webp",
-    "destaque": false
-  },
-  {
-    "nome": "Toast Pomodoro",
-    "categoria": "Breakfast",
-    "preco": 24,
-    "descricao": "Pão de fermentação natural coberto com tomates assados e parmesão, valorizando ingredientes simples e sabores marcantes.",
-    "imagem": "breakfast_toast-pomodoro.webp",
-    "destaque": false
-  },
-  {
-    "nome": "Toast Pesto",
-    "categoria": "Breakfast",
-    "preco": 34,
-    "descricao": "Pão de fermentação natural com creme de ricota, pesto e ovo, unindo cremosidade, ervas e textura crocante.",
-    "imagem": "breakfast_toast-pesto.webp",
-    "destaque": false
-  },
-  {
-    "nome": "Waffle Ciocolatto",
-    "categoria": "Doces",
-    "preco": 46,
-    "descricao": "Waffle doce com creme de castanha e chocolate, morangos e castanhas, combinando intensidade, fruta e crocância.",
-    "imagem": "doces_waffle-ciocolatto.webp",
-    "destaque": false
-  },
-  {
-    "nome": "Tost Pistacchio",
-    "categoria": "Doces",
-    "preco": 28,
-    "descricao": "Toast de fermentação natural com creme de ricota e creme praliné de pistache, em uma combinação cremosa e delicada.",
-    "imagem": "doces_tost-pistacchio.webp",
-    "destaque": false
-  },
-  {
-    "nome": "Croissant com Marmellata e Burro",
-    "categoria": "Doces",
-    "preco": 24,
-    "descricao": "Croissant servido com geleia de frutas vermelhas e manteiga, uma combinação clássica para acompanhar o café.",
-    "imagem": "doces_croissant-com-marmellata-e-burro.webp",
-    "destaque": false
-  },
-  {
-    "nome": "Tiramisu",
-    "categoria": "Doces",
-    "preco": 38,
-    "descricao": "Sobremesa italiana preparada com biscoito savoiardi, espresso da casa, creme de mascarpone e cacau.",
-    "imagem": "doces_tiramisu.webp",
-    "destaque": true
-  },
-  {
-    "nome": "Cinnamon Roll",
-    "categoria": "Doces",
-    "preco": 28,
-    "descricao": "Brioche coberta com creme aerado de manteiga e canela, enrolada como rocambole.",
-    "imagem": "doces_cinnamon-roll.webp",
-    "destaque": false
-  },
-  {
-    "nome": "Cookies",
-    "categoria": "Doces",
-    "preco": 18,
-    "descricao": "Seleção de cookies artesanais; os sabores disponíveis devem ser consultados na vitrine.",
-    "imagem": "vitrine_cookies.webp",
-    "destaque": false
-  },
-  {
-    "nome": "Brownie com sorvete",
-    "categoria": "Doces",
-    "preco": 38,
-    "descricao": "Brownie do cardápio com uma bola de sorvete Monte Pelmo. O valor indicado soma o brownie (R$ 24) ao adicional de sorvete (R$ 14).",
-    "imagem": "doces_brownie-com-sorvete.webp",
-    "destaque": false
-  },
-  {
-    "nome": "Caffè preparato",
-    "categoria": "Caffès Quentes",
-    "preco": 10,
-    "descricao": "Café coado na Moccamaster, com café do dia consultado no balcão.",
-    "imagem": "caffes-quentes_caffe-preparato.webp",
-    "destaque": false
-  },
-  {
-    "nome": "Capuccino Italiano",
-    "categoria": "Caffès Quentes",
-    "preco": 26,
-    "descricao": "Espresso com leite vaporizado e espuma cremosa, em uma apresentação clássica.",
-    "imagem": "caffes-quentes_capuccino-italiano.webp",
-    "destaque": true
-  },
-  {
-    "nome": "Espresso",
-    "categoria": "Caffès Quentes",
-    "preco": 14,
-    "descricao": "Dose de espresso de 40 ml, servida em xícara pequena.",
-    "imagem": "caffes-quentes_espresso.webp",
-    "destaque": false
-  },
-  {
-    "nome": "Lungo",
-    "categoria": "Caffès Quentes",
-    "preco": 14,
-    "descricao": "Espresso prolongado em água, com 90 ml.",
-    "imagem": "caffes-quentes_lungo.webp",
-    "destaque": false
-  },
-  {
-    "nome": "Mocha Freddo",
-    "categoria": "Caffès Gelados",
-    "preco": 33,
-    "descricao": "Bebida gelada com espresso, leite vaporizado e chocolate nobre.",
-    "imagem": "caffes-gelados_mocha-freddo.webp",
-    "destaque": true
-  },
-  {
-    "nome": "Latte Freddo",
-    "categoria": "Caffès Gelados",
-    "preco": 28,
-    "descricao": "Cold brew combinado com leite vaporizado, servido gelado.",
-    "imagem": "caffes-gelados_latte-freddo.webp",
-    "destaque": false
-  },
-  {
-    "nome": "Orange Espresso",
-    "categoria": "Caffès Gelados",
-    "preco": 26,
-    "descricao": "Bebida refrescante com suco de laranja, espresso e gelo.",
-    "imagem": "caffes-gelados_orange-espresso.webp",
-    "destaque": false
-  },
-  {
-    "nome": "Matcha Freddo",
-    "categoria": "Caffès Gelados",
-    "preco": 30,
-    "descricao": "Matcha gelado com calda de baunilha e gelo.",
-    "imagem": "caffes-gelados_matcha-freddo.webp",
-    "destaque": false
-  },
-  {
-    "nome": "Espresso Martini",
-    "categoria": "Bebidas Especiais",
-    "preco": 42,
-    "descricao": "Drink preparado com vodka, espresso e licor de café.",
-    "imagem": "bebidas-especiais_espresso-martini.webp",
-    "destaque": true
-  },
-  {
-    "nome": "Bebidas geladas da casa",
-    "categoria": "Bebidas Especiais",
-    "preco": 22,
-    "descricao": "Duas bebidas refrescantes da casa. No cardápio, a Soda Italiana da Casa custa R$ 22 e pode ser de limão siciliano ou frutas vermelhas.",
-    "imagem": "bebidas-especiais_bebidas-geladas-da-casa.webp",
-    "destaque": false
-  }
-];
-
+// Caffè 54 (8cabfbf) · painel e site originais adaptados à demonstração.
+import { abrirDemo } from "../assets/js/demo.mjs";
+import originais from "./dados.mjs";
+const demo = await abrirDemo("caffe54", originais);
 const IMAGEM_RESERVA =
   "data:image/svg+xml;charset=UTF-8," +
   encodeURIComponent(
@@ -238,8 +11,34 @@ const IMAGEM_RESERVA =
              font-family="Georgia, serif" font-size="88">C</text>
      </svg>`
   );
+
+// Estado
+let pratos = [];
+let categorias = [];    // [{ id, nome, ordem }] — vem do painel, define a ordem no site
+let config = {};
+let filtroAtivo = "Todos";
+let editandoId = null;
+let termoBusca = "";
+let secaoAtiva = "cardapio";
+
 const $ = (seletor) => document.querySelector(seletor);
 const $$ = (seletor) => document.querySelectorAll(seletor);
+
+const NOME_PADRAO = "Caffè 54";
+
+const DIAS = ["seg", "ter", "qua", "qui", "sex", "sab", "dom"];
+const DIAS_LONGO = {
+  seg: "Segunda", ter: "Terça", qua: "Quarta", qui: "Quinta",
+  sex: "Sexta", sab: "Sábado", dom: "Domingo",
+};
+const DIAS_CURTO = {
+  seg: "Seg", ter: "Ter", qua: "Qua", qui: "Qui", sex: "Sex", sab: "Sáb", dom: "Dom",
+};
+
+/* ===================================================================
+   Utilidades
+   =================================================================== */
+
 function escapar(texto) {
   return String(texto ?? "").replace(/[&<>"']/g, (caractere) => ({
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
@@ -255,6 +54,343 @@ function formatarPreco(preco) {
 function inicial(nome) {
   return escapar(String(nome).trim().charAt(0).toUpperCase() || "C");
 }
+
+function notificar(mensagem, tipo = "sucesso") {
+  const aviso = document.createElement("div");
+  aviso.className = `notificacao ${tipo}`;
+  aviso.textContent = mensagem;
+  $("#notificacoes").append(aviso);
+  setTimeout(() => aviso.remove(), 3600);
+}
+
+
+// Junta os 7 dias em linhas curtas, agrupando dias seguidos com o mesmo horário.
+// Ex.: "Seg a Sex: 08:00–18:00 \n Sáb: 09:00–13:00 \n Dom: fechado"
+function formatarHorarios(lista) {
+  if (!Array.isArray(lista) || !lista.length) return "";
+  const mapa = {};
+  lista.forEach((h) => { if (h && DIAS.includes(h.dia)) mapa[h.dia] = h; });
+
+  const textoDe = (h) =>
+    !h || h.fechado || !h.abre || !h.fecha ? "fechado" : `${h.abre}–${h.fecha}`;
+
+  const grupos = [];
+  for (const dia of DIAS) {
+    const t = textoDe(mapa[dia]);
+    const ultimo = grupos[grupos.length - 1];
+    if (ultimo && ultimo.texto === t) ultimo.fim = dia;
+    else grupos.push({ ini: dia, fim: dia, texto: t });
+  }
+  if (grupos.every((g) => g.texto === "fechado")) return "";
+
+  return grupos
+    .map((g) => {
+      const dias = g.ini === g.fim
+        ? DIAS_CURTO[g.ini]
+        : `${DIAS_CURTO[g.ini]} a ${DIAS_CURTO[g.fim]}`;
+      return `${dias}: ${g.texto === "fechado" ? "fechado" : g.texto}`;
+    })
+    .join("\n");
+}
+
+/* ---------- chamadas à API ---------- */
+
+async function api(caminho, opcoes = {}) {
+  const [, recurso, alvo] = caminho.split("/");
+  const lista = recurso === "menu" ? "produtos" : recurso;
+  if (opcoes.method) {
+    const dados = JSON.parse(opcoes.body || "{}");
+    const acao = alvo === "ordenar" ? "ordenar" : opcoes.method === "DELETE" ? "excluir" : alvo || lista === "config" ? "editar" : "criar";
+    await demo.mudar({ lista, id: Number(alvo), dados, acao });
+  }
+  const estado = demo.dados;
+  if (lista !== "produtos") return estado[lista];
+  return estado.produtos.map(p => {
+    const c = estado.categorias.find(c => c.id === p.categoriaId);
+    return { ...p, referencia: p.imagem, imagem: demo.imagem(p.imagem), categoria: c.nome, categoriaOrdem: c.ordem };
+  });
+}
+
+/* ===================================================================
+   Configuração do site (nome, contato, sobre, horários)
+   =================================================================== */
+
+function aplicarConfig() {
+  $$("[data-nome-cafe]").forEach((el) => { el.textContent = config.nome || NOME_PADRAO; });
+  $$("[data-ano]").forEach((el) => { el.textContent = new Date().getFullYear(); });
+
+  const horarioTexto = formatarHorarios(config.horarios);
+  $$("[data-horario]").forEach((el) => { el.textContent = horarioTexto; });
+  $$("[data-endereco]").forEach((el) => { el.textContent = config.endereco || ""; });
+
+  $$("[data-telefone]").forEach((el) => {
+    el.textContent = config.telefone || "";
+    el.href = config.telefone ? `tel:+55${config.telefone.replace(/\D/g, "")}` : "#";
+    el.hidden = !config.telefone;
+  });
+
+  $$("[data-email]").forEach((el) => {
+    el.textContent = config.email || "";
+    el.href = config.email ? `mailto:${config.email}` : "#";
+    el.hidden = !config.email;
+  });
+
+  const links = montarLinksRodape();
+
+  // sem nenhum dado de contato, o rodapé vira só a assinatura, centralizada
+  const semContato = !(config.endereco || config.telefone || config.email ||
+                       links || horarioTexto);
+  document.querySelector(".rodape").classList.toggle("rodape-so-marca", semContato);
+
+  const preenchido = {
+    endereco: Boolean(config.endereco),
+    contato: Boolean(config.telefone || config.email),
+    links: Boolean(links),
+  };
+  for (const [bloco, tem] of Object.entries(preenchido)) {
+    const alvo = document.querySelector(`[data-bloco="${bloco}"]`);
+    if (alvo) alvo.hidden = !tem;
+  }
+
+  aplicarSobre();
+  aplicarIntroCardapio();
+  aplicarVisite(horarioTexto);
+  preencherFormulariosConfig();
+}
+
+/* ---------- redes e links do rodapé ---------- */
+
+// Cada tipo sabe virar URL e virar texto. O dono digita só o usuário/telefone;
+// se colar um link completo, ele é usado como está.
+const TIPOS_LINK = {
+  instagram: {
+    nome: "Instagram", dica: "só o usuário, sem @", exemplo: "caffe54floripa",
+    url: (v) => `https://instagram.com/${v.replace(/^@/, "")}`,
+    texto: (v) => `@${v.replace(/^@/, "")}`,
+  },
+  whatsapp: {
+    nome: "WhatsApp", dica: "com DDD", exemplo: "48 99999-0000",
+    url: (v) => `https://wa.me/${comDDI(v)}`,
+    texto: (v) => v,
+  },
+  facebook: {
+    nome: "Facebook", dica: "usuário ou nome da página", exemplo: "caffe54",
+    url: (v) => `https://facebook.com/${v.replace(/^@/, "")}`,
+    texto: (v) => v.replace(/^@/, ""),
+  },
+  tiktok: {
+    nome: "TikTok", dica: "só o usuário, sem @", exemplo: "caffe54",
+    url: (v) => `https://tiktok.com/@${v.replace(/^@/, "")}`,
+    texto: (v) => `@${v.replace(/^@/, "")}`,
+  },
+  twitter: {
+    nome: "X / Twitter", dica: "só o usuário, sem @", exemplo: "caffe54",
+    url: (v) => `https://x.com/${v.replace(/^@/, "")}`,
+    texto: (v) => `@${v.replace(/^@/, "")}`,
+  },
+  youtube: {
+    nome: "YouTube", dica: "o @ do canal ou o link", exemplo: "@caffe54",
+    url: (v) => `https://youtube.com/${v.startsWith("@") ? v : "@" + v}`,
+    texto: (v) => (v.startsWith("@") ? v : `@${v}`),
+  },
+  site: {
+    nome: "Site", dica: "o endereço completo", exemplo: "caffe54.com.br",
+    url: (v) => v,
+    texto: (v) => v.replace(/^https?:\/\//, "").replace(/\/$/, ""),
+  },
+  outro: {
+    nome: "Outro", dica: "o link completo", exemplo: "https://…",
+    url: (v) => v,
+    texto: (v) => v.replace(/^https?:\/\//, "").replace(/\/$/, ""),
+  },
+};
+
+// telefone brasileiro → formato do wa.me (55 + dígitos)
+function comDDI(valor) {
+  const digitos = valor.replace(/\D/g, "");
+  return digitos.startsWith("55") ? digitos : `55${digitos}`;
+}
+
+// Monta o href e o texto de um link salvo. Link completo colado vence o tipo.
+function lerLink(link) {
+  const tipo = TIPOS_LINK[link.tipo] || TIPOS_LINK.outro;
+  const valor = (link.valor || "").trim();
+  if (!valor) return null;
+
+  const colouLink = /^https?:\/\//i.test(valor);
+  const url = colouLink ? valor : tipo.url(valor);
+  const rotulo = link.tipo === "outro" && link.rotulo ? link.rotulo : tipo.nome;
+
+  return {
+    url: /^https?:\/\//i.test(url) ? url : `https://${url}`,
+    rotulo,
+    texto: colouLink ? TIPOS_LINK.outro.texto(valor) : tipo.texto(valor),
+  };
+}
+
+// Desenha a lista do rodapé. Devolve quantos links entraram (0 = bloco escondido).
+function montarLinksRodape() {
+  const lista = $("#rodape-links");
+  if (!lista) return 0;
+
+  const links = (Array.isArray(config.links) ? config.links : [])
+    .map(lerLink)
+    .filter(Boolean);
+
+  lista.innerHTML = links
+    .map(
+      (l) => `
+      <li>
+        <a class="rodape-link" href="${escapar(l.url)}" target="_blank" rel="noopener">
+          <span class="rodape-link-rotulo">${escapar(l.rotulo)}</span>
+          <span class="rodape-link-valor">${escapar(l.texto)}</span>
+        </a>
+      </li>`
+    )
+    .join("");
+
+  return links.length;
+}
+
+/* ---------- lista de links no painel ---------- */
+
+const MAX_LINKS = 10;
+
+// Rascunho editado no painel; só vira `config.links` ao salvar o formulário.
+// `chave` é um id local estável — a animação de reordenar (animarReordenacao)
+// casa as linhas por `dataset.id`, e o índice muda ao mover.
+let linksRascunho = [];
+let proximaChaveLink = 1;
+
+function montarLinksAdmin() {
+  const lista = $("#links-lista");
+  if (!lista) return;
+
+  linksRascunho = (Array.isArray(config.links) ? config.links : []).map((l) => ({
+    chave: proximaChaveLink++,
+    tipo: l.tipo || "instagram",
+    valor: l.valor || "",
+    rotulo: l.rotulo || "",
+  }));
+
+  desenharLinksAdmin();
+}
+
+function desenharLinksAdmin() {
+  const lista = $("#links-lista");
+  if (!lista) return;
+
+  const opcoes = (escolhido) =>
+    Object.entries(TIPOS_LINK)
+      .map(([chave, t]) =>
+        `<option value="${chave}"${chave === escolhido ? " selected" : ""}>${escapar(t.nome)}</option>`)
+      .join("");
+
+  lista.innerHTML = linksRascunho
+    .map((link, i) => {
+      const tipo = TIPOS_LINK[link.tipo] || TIPOS_LINK.outro;
+      return `
+      <li class="link-linha" data-id="${link.chave}">
+        <select class="link-tipo" data-campo="tipo" aria-label="Tipo do link ${i + 1}">
+          ${opcoes(link.tipo)}
+        </select>
+        ${link.tipo === "outro"
+          ? `<input type="text" class="link-rotulo" data-campo="rotulo"
+                    value="${escapar(link.rotulo)}" placeholder="Nome"
+                    aria-label="Nome que aparece no site">`
+          : ""}
+        <input type="text" class="link-valor" data-campo="valor"
+               value="${escapar(link.valor)}" placeholder="${escapar(tipo.exemplo)}"
+               aria-label="Endereço do link ${i + 1}">
+        <button type="button" class="mini-btn link-subir" data-mover="-1"
+                aria-label="Subir" ${i === 0 ? "disabled" : ""}>&#9650;</button>
+        <button type="button" class="mini-btn link-descer" data-mover="1"
+                aria-label="Descer" ${i === linksRascunho.length - 1 ? "disabled" : ""}>&#9660;</button>
+        <button type="button" class="mini-acao" data-remover-link aria-label="Remover">Remover</button>
+        <small class="dica link-dica">${escapar(tipo.dica)}</small>
+      </li>`;
+    })
+    .join("");
+
+  const botao = $("#link-adicionar");
+  if (botao) botao.disabled = linksRascunho.length >= MAX_LINKS;
+}
+
+// "Sobre o estabelecimento" — logo depois da capa. Vazio = seção escondida.
+function aplicarSobre() {
+  const sobre = (config.sobre || "").trim();
+  $$("[data-sobre]").forEach((el) => { el.textContent = sobre; });
+  const secao = $("#sobre");
+  if (secao) secao.hidden = !sobre;
+}
+
+// Frase de abertura do cardápio. Vazia = só o rótulo "O cardápio" aparece.
+function aplicarIntroCardapio() {
+  const texto = (config.introCardapio || "").trim();
+  $$("[data-intro-cardapio]").forEach((el) => {
+    el.textContent = texto;
+    el.hidden = !texto;
+  });
+}
+
+// Faixa compacta de localização + horário, logo depois da capa. Cada parte
+// só aparece se o dono preencheu; vazia = faixa escondida.
+function aplicarVisite(horarioTexto) {
+  const secao = $("#visite");
+  if (!secao) return;
+
+  const endereco = (config.endereco || "").trim();
+
+  secao.querySelector('[data-dado="endereco"]').hidden = !endereco;
+  secao.querySelector('[data-dado="horario"]').hidden = !horarioTexto;
+
+  const mapaLink = secao.querySelector("[data-mapa-link]");
+  if (endereco) {
+    mapaLink.href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(endereco)}`;
+  }
+
+  secao.hidden = !(endereco || horarioTexto);
+}
+
+// Espelha os valores salvos nos formulários do painel.
+function preencherFormulariosConfig() {
+  const info = $("#formulario-info");
+  if (info) {
+    for (const campo of ["sobre", "introCardapio", "telefone", "email"]) {
+      if (info.elements[campo]) info.elements[campo].value = config[campo] || "";
+    }
+  }
+  montarLinksAdmin();
+  const local = $("#formulario-local");
+  if (local && local.elements.endereco) local.elements.endereco.value = config.endereco || "";
+
+  atualizarPreviaMapa();
+  montarHorarios();
+}
+
+async function carregarConfig() {
+  try {
+    config = await api("/config");
+  } catch {
+    config = {};
+  }
+  aplicarConfig();
+}
+
+async function carregarCategorias() {
+  try {
+    categorias = await api("/categorias");
+  } catch {
+    categorias = [];
+  }
+}
+
+/* ===================================================================
+   Cardápio (site público)
+   =================================================================== */
+
+// Ordena na sequência das categorias do painel, com os destaques no topo
+// de cada categoria (fotos boas primeiro).
 function ordenarPratos(lista) {
   return [...lista].sort(
     (a, b) =>
@@ -264,11 +400,21 @@ function ordenarPratos(lista) {
   );
 }
 
-let filtroAtivo = "Todos";
-const categorias = [...new Set(dados.map(p => p.categoria))].map(nome => ({nome}));
-const pratos = ordenarPratos(dados.map((p, i) => ({
-  ...p, id: i + 1, categoriaOrdem: categorias.findIndex(c => c.nome === p.categoria)
-})));
+async function carregarCardapio() {
+  if (!pratos.length) esqueleto();
+  try {
+    pratos = ordenarPratos(await api("/menu"));
+    $("#aviso").hidden = true;
+    montarFiltros();
+    montarGrade();
+    montarCapa();
+    atualizarPainel();
+  } catch (erro) {
+    $("#aviso").hidden = false;
+    $("#aviso").textContent =
+      "Não foi possível carregar o cardápio. Tente recarregar a página.";
+  }
+}
 
 // itens que aparecem no site (o painel enxerga os inativos também)
 const pratosVisiveis = () => pratos.filter((p) => p.ativo !== false);
@@ -293,7 +439,7 @@ function montarFiltros() {
 
   if (primeiraMontagem) {
     primeiraMontagem = false;
-
+    liberarEntrada();
   }
 }
 
@@ -336,11 +482,25 @@ function montarGrade() {
   revelarNovos();
 }
 
+function esqueleto() {
+  const bloco = `
+    <div class="cartao cartao-esqueleto">
+      <div class="esq-figura"></div>
+      <div class="cartao-corpo">
+        <div class="esq-linha esq-curta"></div>
+        <div class="esq-linha esq-titulo"></div>
+        <div class="esq-linha"></div>
+        <div class="esq-linha esq-media"></div>
+      </div>
+    </div>`;
+  $("#grade").innerHTML = `<div class="grade">${bloco.repeat(8)}</div>`;
+}
+
 function cartaoHTML(prato) {
   const semPreco = !prato.preco || Number(prato.preco) <= 0;
 
   const figura = prato.imagem
-    ? `<img src="${CONFIG.pastaImagens}${escapar(prato.imagem)}"
+    ? `<img src="${escapar(prato.imagem)}"
             alt="${escapar(prato.nome)}" loading="lazy" decoding="async"
             onerror="this.onerror=null;this.src='${IMAGEM_RESERVA}'">`
     : `<div class="cartao-vazio">${inicial(prato.nome)}</div>`;
@@ -471,7 +631,7 @@ function abrirLupa(id, origem, evento) {
 
   const imagem = $("#lupa-imagem");
   if (prato.imagem) {
-    imagem.src = CONFIG.pastaImagens + prato.imagem;
+    imagem.src = prato.imagem;
     imagem.alt = prato.nome;
     imagem.hidden = false;
   } else {
@@ -548,6 +708,468 @@ function fecharLupa() {
   }, { once: true });
 }
 
+/* ===================================================================
+   Painel administrativo
+   =================================================================== */
+
+
+let fechandoPainel = null;
+
+// põe a origem do círculo (--ox/--oy) no centro de um elemento
+function origemDoCirculo(elemento) {
+  const admin = $("#admin");
+  const r = elemento.getBoundingClientRect();
+  admin.style.setProperty("--ox", `${r.left + r.width / 2}px`);
+  admin.style.setProperty("--oy", `${r.top + r.height / 2}px`);
+}
+
+// O painel abre como uma "outra página": um círculo cresce a partir do
+// botão do painel e toma a tela toda. Ao fechar, o círculo recolhe
+// para dentro do "x".
+// Trava/destrava a rolagem do fundo por classe no <html> (não por style inline
+// no body — esse ficava preso quando o painel fechava por um caminho atípico
+// ou quando a página voltava do cache do navegador).
+function travarFundo(sim) {
+  document.documentElement.classList.toggle("fundo-travado", sim);
+  for (const el of $$("body > header, body > main, body > footer, .pular-para")) el.inert = sim;
+}
+
+// Rede de segurança: se a página some e volta (voltar/avançar, cache), garante
+// que a rolagem não ficou travada de uma sessão anterior.
+window.addEventListener("pageshow", () => {
+  if ($("#admin").hidden) travarFundo(false);
+});
+
+function abrirPainel() {
+  const admin = $("#admin");
+  clearTimeout(fechandoPainel);
+  admin.classList.remove("painel-saindo");
+
+  origemDoCirculo($("#gatilho-admin"));
+
+  admin.hidden = false;
+  travarFundo(true);
+  admin.classList.remove("painel-entrando");
+  void admin.offsetWidth;
+  admin.classList.add("painel-entrando");
+
+  trocarSecao(secaoAtiva);
+  atualizarPainel();
+  const alvoFoco = $(".admin-nav-item[aria-current=page]");
+  if (alvoFoco) alvoFoco.focus({ preventScroll: true });
+}
+
+function fecharPainel() {
+  const admin = $("#admin");
+  origemDoCirculo($("#admin-fechar"));   // recolhe para o "x"
+  admin.classList.remove("painel-entrando");
+  admin.classList.add("painel-saindo");
+  travarFundo(false);
+  $("#gatilho-admin").focus();
+  clearTimeout(fechandoPainel);
+  fechandoPainel = setTimeout(() => {
+    admin.hidden = true;
+    admin.classList.remove("painel-saindo");
+  }, semMovimento ? 0 : 800);
+}
+
+
+function trocarSecao(nome) {
+  secaoAtiva = nome;
+  $$(".admin-nav-item").forEach((b) =>
+    b.setAttribute("aria-current", b.dataset.secao === nome ? "page" : "false"));
+  $$(".painel-secao").forEach((s) => { s.hidden = s.dataset.secao !== nome; });
+  const conteudo = $(".admin-conteudo");
+  if (conteudo) conteudo.scrollTop = 0;
+}
+
+// repovoa todas as seções do painel a partir do estado atual
+function atualizarPainel() {
+  montarSeletores();
+  montarListaAdmin();
+  montarListaImagens();
+  montarCategoriasAdmin();
+  montarDestaques();
+  montarHorarios();
+  atualizarPreviaMapa();
+}
+
+
+/* ---------- categorias ---------- */
+
+function montarSeletores() {
+  const opcoes = categorias
+    .map((c) => `<option value="${c.id}">${escapar(c.nome)}</option>`)
+    .join("");
+
+  $$(".seletor-categoria").forEach((seletor) => {
+    const atual = seletor.dataset.valor || "";
+    seletor.innerHTML =
+      `<option value="" disabled ${atual ? "" : "selected"}>Selecione</option>${opcoes}`;
+    if (atual) seletor.value = atual;
+  });
+}
+
+function montarCategoriasAdmin() {
+  const lista = $("#lista-categorias");
+  if (!lista) return;
+
+  const contagem = Object.create(null);
+  pratos.forEach((p) => { contagem[p.categoria] = (contagem[p.categoria] || 0) + 1; });
+
+  lista.innerHTML = categorias
+    .map((c, i) => {
+      const n = contagem[c.nome] || 0;
+      return `
+      <li class="categoria-linha" data-id="${c.id}">
+        <div class="categoria-mover">
+          <button type="button" class="mini-btn" data-mover="cima" aria-label="Subir"
+                  ${i === 0 ? "disabled" : ""}>↑</button>
+          <button type="button" class="mini-btn" data-mover="baixo" aria-label="Descer"
+                  ${i === categorias.length - 1 ? "disabled" : ""}>↓</button>
+        </div>
+        <input type="text" class="categoria-nome" value="${escapar(c.nome)}" maxlength="40"
+               aria-label="Nome da categoria">
+        <span class="categoria-contagem">${n} ${n === 1 ? "item" : "itens"}</span>
+        <button type="button" class="acao acao-remover" data-excluir="${c.id}"
+                ${n > 0 ? 'disabled title="Mova os itens desta categoria antes de excluir"' : ""}>
+          Excluir
+        </button>
+      </li>`;
+    })
+    .join("");
+}
+
+async function salvarNomeCategoria(id, nome) {
+  nome = nome.trim();
+  const atual = categorias.find((c) => c.id === Number(id));
+  if (!nome || !atual || nome === atual.nome) {
+    montarCategoriasAdmin();
+    return;
+  }
+  try {
+    await api(`/categorias/${id}`, { method: "PUT", body: JSON.stringify({ nome }) });
+    await carregarCategorias();
+    await carregarCardapio();
+    notificar("Categoria renomeada.");
+  } catch (erro) {
+    notificar(erro.message, "erro");
+    montarCategoriasAdmin();
+  }
+}
+
+// Re-renderiza uma lista animando cada linha da posição antiga para a nova
+// (técnica FLIP). `mutar()` troca os dados e chama o montar*.
+function animarReordenacao(container, mutar, idDestaque) {
+  if (semMovimento || !container) { mutar(); return; }
+
+  const antes = new Map(
+    [...container.children].map((el) => [el.dataset.id, el.getBoundingClientRect().top])
+  );
+  mutar();
+
+  for (const el of container.children) {
+    const y0 = antes.get(el.dataset.id);
+    if (y0 == null) continue;
+    const dy = y0 - el.getBoundingClientRect().top;
+    if (el.dataset.id === String(idDestaque)) el.classList.add("linha-movida");
+    if (!dy) continue;
+    el.style.transform = `translateY(${dy}px)`;
+    el.style.transition = "none";
+    requestAnimationFrame(() => {
+      el.style.transition = "transform 280ms var(--mola)";
+      el.style.transform = "";
+      el.addEventListener("transitionend", () => {
+        el.style.transition = "";
+        el.classList.remove("linha-movida");
+      }, { once: true });
+    });
+  }
+}
+
+async function moverCategoria(id, direcao) {
+  const i = categorias.findIndex((c) => c.id === Number(id));
+  const j = direcao === "cima" ? i - 1 : i + 1;
+  if (i < 0 || j < 0 || j >= categorias.length) return;
+
+  animarReordenacao($("#lista-categorias"), () => {
+    const nova = [...categorias];
+    [nova[i], nova[j]] = [nova[j], nova[i]];
+    categorias = nova;
+    montarCategoriasAdmin();
+  }, id);
+
+  // ajusta o estado local para o site refletir a nova ordem
+  categorias.forEach((c, k) => { c.ordem = k; });
+  pratos.forEach((p) => {
+    const c = categorias.find((x) => x.nome === p.categoria);
+    if (c) p.categoriaOrdem = c.ordem;
+  });
+  montarGrade();
+
+  try {
+    await api("/categorias/ordenar", {
+      method: "PUT",
+      body: JSON.stringify({ ids: categorias.map((c) => c.id) }),
+    });
+  } catch (erro) {
+    notificar(erro.message, "erro");
+    await carregarCategorias();
+    await carregarCardapio();
+  }
+}
+
+async function excluirCategoria(id) {
+  const cat = categorias.find((c) => c.id === Number(id));
+  if (!cat || !confirm(`Excluir a categoria "${cat.nome}"?`)) return;
+  try {
+    await api(`/categorias/${id}`, { method: "DELETE" });
+    await carregarCategorias();
+    await carregarCardapio();
+    notificar("Categoria excluída.");
+  } catch (erro) {
+    notificar(erro.message, "erro");
+  }
+}
+
+/* ---------- destaques ---------- */
+
+function montarDestaques() {
+  const lista = $("#lista-destaques");
+  if (!lista) return;
+
+  const ordenados = [...pratos].sort(
+    (a, b) =>
+      (a.categoriaOrdem ?? 999) - (b.categoriaOrdem ?? 999) ||
+      a.nome.localeCompare(b.nome, "pt-BR")
+  );
+
+  lista.innerHTML = ordenados
+    .map((p) => {
+      const thumb = p.imagem
+        ? `<img class="destaque-thumb" src="${escapar(p.imagem)}" alt=""
+               onerror="this.onerror=null;this.src='${IMAGEM_RESERVA}'">`
+        : `<span class="destaque-thumb destaque-thumb-vazia">${inicial(p.nome)}</span>`;
+      return `
+      <li class="destaque-item">
+        <label class="destaque-rotulo">
+          <input type="checkbox" data-destaque="${p.id}" ${p.destaque ? "checked" : ""}>
+          ${thumb}
+          <span class="destaque-info">
+            <strong>${escapar(p.nome)}</strong>
+            <small>${escapar(p.categoria || "")}${p.ativo === false ? " · inativo" : ""}</small>
+          </span>
+        </label>
+      </li>`;
+    })
+    .join("");
+}
+
+async function alternarDestaque(id, valor) {
+  try {
+    await api(`/menu/${id}`, { method: "PUT", body: JSON.stringify({ destaque: valor }) });
+    const p = pratos.find((x) => x.id === Number(id));
+    if (p) p.destaque = valor;
+    montarGrade();
+    montarCapa();
+  } catch (erro) {
+    notificar(erro.message, "erro");
+    montarDestaques();
+  }
+}
+
+/* ---------- horários ---------- */
+
+function montarHorarios() {
+  const grade = $("#horarios-grade");
+  if (!grade) return;
+
+  const salvos = {};
+  (Array.isArray(config.horarios) ? config.horarios : []).forEach((h) => {
+    if (h && DIAS.includes(h.dia)) salvos[h.dia] = h;
+  });
+
+  grade.innerHTML = DIAS.map((dia) => {
+    const h = salvos[dia] || {};
+    const fechado = Boolean(h.fechado);
+    return `
+      <div class="horario-linha ${fechado ? "fechado" : ""}" data-dia="${dia}">
+        <span class="horario-dia">${DIAS_LONGO[dia]}</span>
+        <span class="horario-campos">
+          <input type="time" data-campo="abre" aria-label="Abre" value="${escapar(h.abre || "")}" ${fechado ? "disabled" : ""}>
+          <span class="horario-ate">até</span>
+          <input type="time" data-campo="fecha" aria-label="Fecha" value="${escapar(h.fecha || "")}" ${fechado ? "disabled" : ""}>
+        </span>
+        <span class="horario-fechado-txt">Fechado neste dia</span>
+        <label class="horario-fechado">
+          <input type="checkbox" data-campo="fechado" ${fechado ? "checked" : ""}> Fechado
+        </label>
+      </div>`;
+  }).join("");
+}
+
+function lerHorarios() {
+  return [...$$("#horarios-grade .horario-linha")].map((linha) => ({
+    dia: linha.dataset.dia,
+    abre: linha.querySelector('[data-campo="abre"]').value,
+    fecha: linha.querySelector('[data-campo="fecha"]').value,
+    fechado: linha.querySelector('[data-campo="fechado"]').checked,
+  }));
+}
+
+// copia o horário de segunda-feira para os outros seis dias
+function replicarSegunda() {
+  const linhas = [...$$("#horarios-grade .horario-linha")];
+  const base = linhas[0];
+  if (!base) return;
+  const abre = base.querySelector('[data-campo="abre"]').value;
+  const fecha = base.querySelector('[data-campo="fecha"]').value;
+  const fechado = base.querySelector('[data-campo="fechado"]').checked;
+
+  linhas.slice(1).forEach((linha) => {
+    linha.querySelector('[data-campo="abre"]').value = abre;
+    linha.querySelector('[data-campo="fecha"]').value = fecha;
+    const chk = linha.querySelector('[data-campo="fechado"]');
+    chk.checked = fechado;
+    linha.classList.toggle("fechado", fechado);
+    linha.querySelectorAll('[data-campo="abre"], [data-campo="fecha"]').forEach((i) => { i.disabled = fechado; });
+  });
+  notificar("Segunda-feira aplicada aos outros dias. Ajuste o que precisar e salve.");
+}
+
+/* ---------- lista de imagens ---------- */
+
+async function montarListaImagens() {
+  let nomes = [...new Set(pratos.map((p) => p.referencia).filter(Boolean))];
+
+  $("#imagens-disponiveis").innerHTML = [...nomes]
+    .sort()
+    .map((nome) => `<option value="${escapar(nome)}"></option>`)
+    .join("");
+}
+
+/* ---------- lista de itens ---------- */
+
+function montarListaAdmin() {
+  const termo = termoBusca.trim().toLowerCase();
+  const visiveis = termo
+    ? pratos.filter(
+        (p) =>
+          p.nome.toLowerCase().includes(termo) ||
+          (p.categoria || "").toLowerCase().includes(termo)
+      )
+    : pratos;
+
+  $("#contagem").textContent = termo
+    ? `${visiveis.length} de ${pratos.length}`
+    : `${pratos.length} ${pratos.length === 1 ? "item" : "itens"}`;
+
+  $("#lista").innerHTML = visiveis.map(itemAdminHTML).join("");
+  $("#lista-vazia").hidden = visiveis.length > 0;
+  montarSeletores();
+}
+
+function itemAdminHTML(prato) {
+  const inativo = prato.ativo === false;
+  const miniatura = prato.imagem
+    ? `<img src="${escapar(prato.imagem)}" alt=""
+            class="item-miniatura" loading="lazy"
+            onerror="this.onerror=null;this.src='${IMAGEM_RESERVA}'">`
+    : `<div class="item-miniatura miniatura-vazia">${inicial(prato.nome)}</div>`;
+
+  return `
+    <li class="item ${inativo ? "item--inativo" : ""}" data-id="${prato.id}">
+      <div class="item-linha">
+        ${miniatura}
+        <div class="item-info">
+          <span class="item-nome">
+            ${escapar(prato.nome)}
+            ${prato.destaque ? ` <span class="item-estrela" title="Destaque">&#9733;</span>` : ""}
+            ${inativo ? ` <span class="item-tag">inativo</span>` : ""}
+          </span>
+          <span class="item-detalhe">${escapar(prato.categoria || "sem categoria")} · ${formatarPreco(prato.preco)}</span>
+        </div>
+        <div class="item-acoes">
+          <button type="button" class="acao acao-ativo" data-ativo="${prato.id}">
+            ${inativo ? "Ativar" : "Desativar"}
+          </button>
+          <button type="button" class="acao acao-editar" data-id="${prato.id}">Editar</button>
+          <button type="button" class="acao acao-remover" data-remover="${prato.id}">Excluir</button>
+        </div>
+      </div>
+      ${editandoId === prato.id ? editorHTML(prato) : ""}
+    </li>`;
+}
+
+function editorHTML(prato) {
+  return `
+    <form class="editor" data-id="${prato.id}" novalidate>
+      <label class="campo">
+        <span>Nome <em>*</em></span>
+        <input type="text" name="nome" value="${escapar(prato.nome)}" required>
+      </label>
+      <label class="campo">
+        <span>Descrição <em>*</em></span>
+        <textarea name="descricao" rows="3" required>${escapar(prato.descricao || "")}</textarea>
+      </label>
+      <div class="dupla">
+        <label class="campo">
+          <span>Preço (R$) <em>*</em></span>
+          <input type="number" name="preco" step="0.01" min="0" value="${prato.preco}" required>
+        </label>
+        <label class="campo">
+          <span>Categoria <em>*</em></span>
+          <select name="categoriaId" class="seletor-categoria"
+                  data-valor="${prato.categoriaId || ""}" required></select>
+        </label>
+      </div>
+      <div class="campo-imagem">
+        <span class="campo-rotulo-solo">Foto do item</span>
+        <input type="hidden" name="imagem" value="${escapar(prato.referencia || "")}">
+        <figure class="previa" data-previa ${prato.imagem ? "" : "hidden"}>
+          <img alt="" src="${prato.imagem ? escapar(prato.imagem) : ""}"
+               onerror="this.onerror=null;this.src='${IMAGEM_RESERVA}'">
+        </figure>
+        <div class="envio">
+          <label class="botao botao-contorno botao-pequeno rotulo-arquivo">
+            Tirar foto ou enviar imagem
+            <input type="file" data-upload accept="image/*" hidden>
+          </label>
+          <button type="button" class="mini-acao" data-remover-foto ${prato.imagem ? "" : "hidden"}>Remover</button>
+        </div>
+        <span class="envio-aviso" data-envio-aviso></span>
+      </div>
+      <label class="marcador">
+        <input type="checkbox" name="destaque" ${prato.destaque ? "checked" : ""}>
+        <span>Marcar como destaque</span>
+      </label>
+      <label class="marcador">
+        <input type="checkbox" name="ativo" ${prato.ativo === false ? "" : "checked"}>
+        <span>Ativo <small>(aparece no site)</small></span>
+      </label>
+
+      <div class="editor-acoes">
+        <button type="submit" class="botao botao-ouro">Salvar</button>
+        <button type="button" class="botao botao-contorno acao-cancelar">Cancelar</button>
+      </div>
+    </form>`;
+}
+
+/* ---------- validação ---------- */
+
+function validarItem(dados) {
+  if (!dados.nome.trim()) return "Informe o nome do item.";
+  if (!dados.descricao.trim()) return "Informe a descrição do item.";
+  if (dados.preco === "" || Number.isNaN(Number(dados.preco))) return "Informe um preço válido.";
+  if (Number(dados.preco) < 0) return "O preço não pode ser negativo.";
+  if (!dados.categoriaId) return "Escolha uma categoria.";
+  return null;
+}
+
+/* ===================================================================
+   Carrossel da capa — usa os itens marcados como destaque
+   =================================================================== */
+
 const SEGUNDOS_CAPA = 5.5;
 
 let slides = [];
@@ -563,6 +1185,7 @@ function montarCapa() {
   const caixa = $("#hero-fotos");
 
   if (slides.length < 1) {
+    caixa.innerHTML = '<div class="hero-slide ativo"><img src="imagens/breakfast_colazione-del-mattino.webp" alt=""></div>';
     $("#hero-prato").hidden = true;
     $("#hero-controles").hidden = true;
     $("#hero-vitrine").hidden = true;
@@ -574,7 +1197,7 @@ function montarCapa() {
     .map(
       (prato, i) => `
       <div class="hero-slide${i === 0 ? " ativo" : ""}" data-slide="${i}">
-        <img alt="${escapar(prato.nome)}" data-foto="${CONFIG.pastaImagens}${escapar(prato.imagem)}"
+        <img alt="${escapar(prato.nome)}" data-foto="${escapar(prato.imagem)}"
              ${i === 0 ? "fetchpriority=\"high\"" : ""}>
       </div>`
     )
@@ -583,10 +1206,10 @@ function montarCapa() {
   $("#hero-vitrine").innerHTML = slides
     .map(
       (prato, i) => `
-      <figure ${i === 0 ? "" : "inert"} class="hero-foto${i === 0 ? " ativo" : ""}" data-foto-slide="${i}">
+      <figure class="hero-foto${i === 0 ? " ativo" : ""}" data-foto-slide="${i}">
         <button type="button" class="hero-foto-botao" data-prato="${prato.id}"
                 aria-label="Ver detalhes de ${escapar(prato.nome)}">
-          <img alt="${escapar(prato.nome)}" data-foto="${CONFIG.pastaImagens}${escapar(prato.imagem)}">
+          <img alt="${escapar(prato.nome)}" data-foto="${escapar(prato.imagem)}">
         </button>
       </figure>`
     )
@@ -647,7 +1270,7 @@ function irParaSlide(indice) {
   document.querySelectorAll(".hero-slide").forEach((slide, i) =>
     slide.classList.toggle("ativo", i === destino));
   document.querySelectorAll(".hero-foto").forEach((foto, i) =>
-    { foto.inert = i !== destino; foto.classList.toggle("ativo", i === destino); });
+    foto.classList.toggle("ativo", i === destino));
   document.querySelectorAll(".hero-ponto").forEach((ponto, i) =>
     ponto.setAttribute("aria-selected", String(i === destino)));
 
@@ -733,6 +1356,7 @@ function iniciarAbertura() {
   });
 }
 
+
 function liberarEntrada() {
   requestAnimationFrame(() => {
     requestAnimationFrame(() => {
@@ -772,7 +1396,7 @@ function revelarNovos() {
 
 function trocarCategoria(categoria) {
   filtroAtivo = categoria;
-  $$(".filtro").forEach(botao => botao.setAttribute("aria-selected", String(botao.dataset.categoria === categoria)));
+  montarFiltros();
 
   const grade = $("#grade");
   if (semMovimento) {
@@ -786,6 +1410,67 @@ function trocarCategoria(categoria) {
   }, 200);
 }
 
+/* ===================================================================
+   Envio de imagem
+   =================================================================== */
+
+async function enviarImagem(entrada) {
+  const escolhido = entrada.files && entrada.files[0];
+  if (!escolhido) return;
+
+  const bloco = entrada.closest(".campo-imagem");
+  const aviso = bloco.querySelector("[data-envio-aviso]");
+  const campo = bloco.querySelector('input[name="imagem"]');
+  const previa = bloco.querySelector("[data-previa]");
+  const remover = bloco.querySelector("[data-remover-foto]");
+
+  const dizer = (texto, tipo = "") => {
+    aviso.textContent = texto;
+    aviso.className = `envio-aviso ${tipo}`;
+  };
+
+  dizer("Preparando a foto…");
+  try {
+    campo.value = await demo.foto(escolhido);
+    previa.hidden = false;
+    previa.querySelector("img").src = demo.imagem(campo.value);
+    if (remover) remover.hidden = false;
+    dizer("Foto selecionada ✓", "ok");
+    montarListaImagens();
+  } catch (erro) {
+    dizer(erro.message, "erro");
+  } finally {
+    entrada.value = "";
+  }
+}
+
+// Botão "Remover" da foto: limpa o valor e volta ao estado sem foto.
+function removerFoto(botao) {
+  const bloco = botao.closest(".campo-imagem");
+  if (!bloco) return;
+  bloco.querySelector('input[name="imagem"]').value = "";
+  const previa = bloco.querySelector("[data-previa]");
+  previa.hidden = true;
+  previa.querySelector("img").src = "";
+  botao.hidden = true;
+  const aviso = bloco.querySelector("[data-envio-aviso]");
+  if (aviso) { aviso.textContent = ""; aviso.className = "envio-aviso"; }
+}
+
+/* ---------- prévia do mapa no painel ---------- */
+
+function atualizarPreviaMapa() {
+  const previa = $("#local-previa");
+  if (!previa) return;
+  const endereco = (config.endereco || "").trim();
+  previa.hidden = !endereco;
+  previa.textContent = endereco;
+}
+
+/* ===================================================================
+   Eventos
+   =================================================================== */
+
 /* ---------- filtros ---------- */
 
 $("#filtros").addEventListener("click", (evento) => {
@@ -793,8 +1478,8 @@ $("#filtros").addEventListener("click", (evento) => {
   if (!botao) return;
   trocarCategoria(botao.dataset.categoria);
   const barra = $(".barra-filtros");
-  if (barra.getBoundingClientRect().top <= $(".cabecalho").offsetHeight + 1) {
-    barra.scrollIntoView({ behavior: semMovimento ? "instant" : "smooth", block: "start" });
+  if (barra.getBoundingClientRect().top < 0) {
+    barra.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 });
 
@@ -841,12 +1526,322 @@ $("#lupa").addEventListener("cancel", (evento) => {
   fecharLupa();
 });
 
+/* ---------- abrir / fechar o painel ---------- */
 
-// A capa sai assim que a primeira foto e as fontes estão prontas para aparecer.
+$("#gatilho-admin").addEventListener("click", abrirPainel);
+$("#admin-fechar").addEventListener("click", fecharPainel);
+document.addEventListener("keydown", (evento) => {
+  if (evento.key === "Escape" && !$("#admin").hidden) fecharPainel();
+});
+
+/* ---------- navegação entre seções ---------- */
+
+$("#admin-nav").addEventListener("click", (evento) => {
+  const item = evento.target.closest(".admin-nav-item");
+  if (item) trocarSecao(item.dataset.secao);
+});
+
+/* ---------- informações e localização ---------- */
+
+async function salvarConfig(dados, mensagem) {
+  try {
+    config = await api("/config", { method: "PUT", body: JSON.stringify(dados) });
+    aplicarConfig();
+    montarGrade();
+    notificar(mensagem);
+  } catch (erro) {
+    notificar(erro.message, "erro");
+  }
+}
+
+$("#formulario-info").addEventListener("submit", (evento) => {
+  evento.preventDefault();
+  const d = Object.fromEntries(new FormData(evento.target));
+  salvarConfig(
+    {
+      sobre: d.sobre, introCardapio: d.introCardapio,
+      telefone: d.telefone, email: d.email,
+      // a `chave` é só do painel — não vai para o banco
+      links: linksRascunho
+        .filter((l) => l.valor.trim())
+        .map(({ tipo, valor, rotulo }) => ({ tipo, valor, rotulo })),
+    },
+    "Informações salvas."
+  );
+});
+
+/* ---------- lista de links (painel) ---------- */
+
+// índice do link a partir da linha clicada (pela chave, não pela posição)
+function indiceDoLink(linha) {
+  return linksRascunho.findIndex((l) => String(l.chave) === linha.dataset.id);
+}
+
+$("#link-adicionar").addEventListener("click", () => {
+  if (linksRascunho.length >= MAX_LINKS) return;
+  linksRascunho.push({ chave: proximaChaveLink++, tipo: "instagram", valor: "", rotulo: "" });
+  desenharLinksAdmin();
+  // foca o campo do link recém-criado
+  const ultimo = $("#links-lista").lastElementChild;
+  if (ultimo) ultimo.querySelector(".link-valor").focus();
+});
+
+$("#links-lista").addEventListener("input", (evento) => {
+  const linha = evento.target.closest(".link-linha");
+  const campo = evento.target.dataset.campo;
+  if (!linha || !campo) return;
+  const i = indiceDoLink(linha);
+  if (i >= 0) linksRascunho[i][campo] = evento.target.value;
+});
+
+// trocar o tipo muda a dica e o exemplo — e mostra/esconde o campo de nome
+$("#links-lista").addEventListener("change", (evento) => {
+  const linha = evento.target.closest(".link-linha");
+  if (!linha || evento.target.dataset.campo !== "tipo") return;
+  const i = indiceDoLink(linha);
+  if (i < 0) return;
+  linksRascunho[i].tipo = evento.target.value;
+  desenharLinksAdmin();
+});
+
+$("#links-lista").addEventListener("click", (evento) => {
+  const linha = evento.target.closest(".link-linha");
+  if (!linha) return;
+  const i = indiceDoLink(linha);
+  if (i < 0) return;
+
+  if (evento.target.matches("[data-remover-link]")) {
+    linksRascunho.splice(i, 1);
+    desenharLinksAdmin();
+    return;
+  }
+
+  const mover = evento.target.closest("[data-mover]");
+  if (!mover) return;
+  const destino = i + Number(mover.dataset.mover);
+  if (destino < 0 || destino >= linksRascunho.length) return;
+
+  // mesma animação de deslizar das categorias
+  animarReordenacao($("#links-lista"), () => {
+    const [item] = linksRascunho.splice(i, 1);
+    linksRascunho.splice(destino, 0, item);
+    desenharLinksAdmin();
+  }, linksRascunho[i].chave);
+});
+
+$("#formulario-local").addEventListener("submit", (evento) => {
+  evento.preventDefault();
+  const d = Object.fromEntries(new FormData(evento.target));
+  salvarConfig({ endereco: d.endereco }, "Endereço salvo.");
+});
+
+$("#formulario-horarios").addEventListener("submit", (evento) => {
+  evento.preventDefault();
+  salvarConfig({ horarios: lerHorarios() }, "Horários salvos.");
+});
+
+// "Fechado" esconde os campos de hora do dia
+$("#horarios-grade").addEventListener("change", (evento) => {
+  if (!evento.target.matches('[data-campo="fechado"]')) return;
+  const linha = evento.target.closest(".horario-linha");
+  const fechado = evento.target.checked;
+  linha.classList.toggle("fechado", fechado);
+  linha.querySelectorAll('[data-campo="abre"], [data-campo="fecha"]').forEach((i) => {
+    i.disabled = fechado;
+  });
+});
+
+$("#horarios-replicar").addEventListener("click", replicarSegunda);
+
+/* ---------- criar item ---------- */
+
+$("#formulario-criar").addEventListener("submit", async (evento) => {
+  evento.preventDefault();
+  const formulario = evento.target;
+  const dados = Object.fromEntries(new FormData(formulario));
+
+  const problema = validarItem(dados);
+  if (problema) {
+    notificar(problema, "erro");
+    return;
+  }
+  try {
+    await api("/menu", {
+      method: "POST",
+      body: JSON.stringify({
+        nome: dados.nome.trim(),
+        descricao: dados.descricao.trim(),
+        preco: dados.preco,
+        categoriaId: Number(dados.categoriaId),
+        imagem: dados.imagem.trim(),
+        destaque: formulario.destaque.checked,
+        ativo: formulario.ativo.checked,
+      }),
+    });
+    formulario.reset();
+    const fotoBloco = formulario.querySelector(".campo-imagem");
+    if (fotoBloco) {
+      const b = fotoBloco.querySelector("[data-remover-foto]");
+      if (b) removerFoto(b);
+    }
+    montarSeletores();
+    await carregarCardapio();
+    notificar("Item criado com sucesso!");
+  } catch (erro) {
+    notificar(erro.message, "erro");
+  }
+});
+
+/* ---------- lista de itens: ativar, editar, cancelar, excluir ---------- */
+
+$("#lista").addEventListener("click", async (evento) => {
+  const editar = evento.target.closest(".acao-editar");
+  const remover = evento.target.closest(".acao-remover");
+  const cancelar = evento.target.closest(".acao-cancelar");
+  const ativo = evento.target.closest(".acao-ativo");
+
+  if (editar) {
+    const id = Number(editar.dataset.id);
+    editandoId = editandoId === id ? null : id;
+    montarListaAdmin();
+    return;
+  }
+  if (cancelar) {
+    editandoId = null;
+    montarListaAdmin();
+    return;
+  }
+  if (ativo) {
+    const id = Number(ativo.dataset.ativo);
+    const p = pratos.find((x) => x.id === id);
+    if (!p) return;
+    try {
+      await api(`/menu/${id}`, { method: "PUT", body: JSON.stringify({ ativo: p.ativo === false }) });
+      await carregarCardapio();
+      notificar(p.ativo === false ? "Item ativado." : "Item desativado.");
+    } catch (erro) {
+      notificar(erro.message, "erro");
+    }
+    return;
+  }
+  if (remover) {
+    const id = Number(remover.dataset.remover);
+    const prato = pratos.find((item) => item.id === id);
+    if (!confirm(`Excluir "${prato?.nome}"? Esta ação não pode ser desfeita.`)) return;
+    try {
+      await api(`/menu/${id}`, { method: "DELETE" });
+      editandoId = null;
+      await carregarCardapio();
+      notificar("Item excluído.");
+    } catch (erro) {
+      notificar(erro.message, "erro");
+    }
+  }
+});
+
+$("#lista").addEventListener("submit", async (evento) => {
+  const formulario = evento.target.closest(".editor");
+  if (!formulario) return;
+  evento.preventDefault();
+
+  const id = Number(formulario.dataset.id);
+  const dados = Object.fromEntries(new FormData(formulario));
+
+  const problema = validarItem(dados);
+  if (problema) {
+    notificar(problema, "erro");
+    return;
+  }
+  try {
+    await api(`/menu/${id}`, {
+      method: "PUT",
+      body: JSON.stringify({
+        nome: dados.nome.trim(),
+        descricao: dados.descricao.trim(),
+        preco: dados.preco,
+        categoriaId: Number(dados.categoriaId),
+        imagem: dados.imagem.trim(),
+        destaque: formulario.destaque.checked,
+        ativo: formulario.ativo.checked,
+      }),
+    });
+    editandoId = null;
+    await carregarCardapio();
+    notificar("Item atualizado.");
+  } catch (erro) {
+    notificar(erro.message, "erro");
+  }
+});
+
+/* ---------- categorias ---------- */
+
+$("#formulario-categoria").addEventListener("submit", async (evento) => {
+  evento.preventDefault();
+  const campo = evento.target.elements.nome;
+  const nome = campo.value.trim();
+  if (!nome) return;
+  try {
+    await api("/categorias", { method: "POST", body: JSON.stringify({ nome }) });
+    campo.value = "";
+    await carregarCategorias();
+    atualizarPainel();
+    notificar("Categoria criada.");
+  } catch (erro) {
+    notificar(erro.message, "erro");
+  }
+});
+
+$("#lista-categorias").addEventListener("click", (evento) => {
+  const mover = evento.target.closest("[data-mover]");
+  const excluir = evento.target.closest("[data-excluir]");
+  if (mover) {
+    const id = mover.closest(".categoria-linha").dataset.id;
+    moverCategoria(id, mover.dataset.mover);
+  }
+  if (excluir) excluirCategoria(excluir.dataset.excluir);
+});
+
+$("#lista-categorias").addEventListener("change", (evento) => {
+  if (!evento.target.matches(".categoria-nome")) return;
+  const id = evento.target.closest(".categoria-linha").dataset.id;
+  salvarNomeCategoria(id, evento.target.value);
+});
+
+/* ---------- destaques ---------- */
+
+$("#lista-destaques").addEventListener("change", (evento) => {
+  const caixa = evento.target.closest("[data-destaque]");
+  if (caixa) alternarDestaque(caixa.dataset.destaque, caixa.checked);
+});
+
+/* ---------- foto do item (formulário de criar + editores) ---------- */
+
+$("#admin").addEventListener("change", (evento) => {
+  if (evento.target.matches("input[type=file][data-upload]")) enviarImagem(evento.target);
+});
+$("#admin").addEventListener("click", (evento) => {
+  if (evento.target.matches("[data-remover-foto]")) removerFoto(evento.target);
+});
+
+/* ---------- busca ---------- */
+
+$("#busca").addEventListener("input", (evento) => {
+  termoBusca = evento.target.value;
+  montarListaAdmin();
+});
+
+/* ===================================================================
+   Início
+   =================================================================== */
+
+await Promise.all([carregarConfig(), carregarCategorias()]);
+await carregarCardapio();
+iniciarAbertura();
+
 async function revelarCardapio(abertura) {
   const foto = $(".hero-slide.ativo img");
   await Promise.race([
-    Promise.allSettled([foto.decode?.(), document.fonts?.ready]),
+    Promise.allSettled([foto?.decode?.(), document.fonts?.ready]),
     new Promise(resolve => setTimeout(resolve, 2000))
   ]);
   requestAnimationFrame(() => {
@@ -857,8 +1852,3 @@ async function revelarCardapio(abertura) {
     setTimeout(() => abertura.remove(), 750);
   });
 }
-
-montarCapa();
-montarFiltros();
-montarGrade();
-iniciarAbertura();
